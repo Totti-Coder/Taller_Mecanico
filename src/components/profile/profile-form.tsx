@@ -1,0 +1,102 @@
+"use client"
+
+import { useActionState } from "react"
+import { updateProfileAction, changePasswordAction } from "@/server/actions/profile.actions"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react"
+
+const inputCls = "h-10 bg-surface-2 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-teal focus-visible:ring-teal/20"
+
+type User = { name: string; email: string; phone?: string | null }
+
+export function ProfileForm({ user }: { user: User }) {
+  const [state, formAction, isPending] = useActionState(updateProfileAction, undefined)
+
+  const fieldError = (f: string) => state && !state.ok ? state.fieldErrors?.[f]?.[0] : undefined
+
+  return (
+    <form action={formAction} className="space-y-4">
+      {state?.ok && (
+        <div className="flex items-center gap-2 rounded-xl border border-teal/20 bg-teal/10 p-3 text-sm text-teal">
+          <CheckCircle2 className="h-4 w-4" /> {state.message}
+        </div>
+      )}
+      {state && !state.ok && !state.fieldErrors && (
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+          <AlertCircle className="h-4 w-4" /> {state.error}
+        </div>
+      )}
+
+      <div className="space-y-1.5">
+        <Label className="text-sm font-medium text-foreground">Nombre completo</Label>
+        <Input name="name" defaultValue={user.name} required className={inputCls} />
+        {fieldError("name") && <p className="text-xs text-red-400">{fieldError("name")}</p>}
+      </div>
+
+      <div className="space-y-1.5">
+        <Label className="text-sm font-medium text-foreground">Email</Label>
+        <Input value={user.email} disabled className={`${inputCls} opacity-50 cursor-not-allowed`} />
+        <p className="text-xs text-muted-foreground">El email no se puede cambiar.</p>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label className="text-sm font-medium text-foreground">
+          Teléfono <span className="text-muted-foreground">(opcional)</span>
+        </Label>
+        <Input name="phone" type="tel" defaultValue={user.phone ?? ""} placeholder="600 000 000" className={inputCls} />
+        {fieldError("phone") && <p className="text-xs text-red-400">{fieldError("phone")}</p>}
+      </div>
+
+      <Button type="submit" disabled={isPending}
+        className="h-10 w-full bg-teal font-semibold text-background hover:bg-teal/90">
+        {isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Guardando...</> : "Guardar cambios"}
+      </Button>
+    </form>
+  )
+}
+
+export function PasswordForm() {
+  const [state, formAction, isPending] = useActionState(changePasswordAction, undefined)
+
+  const fieldError = (f: string) => state && !state.ok ? state.fieldErrors?.[f]?.[0] : undefined
+
+  return (
+    <form action={formAction} className="space-y-4">
+      {state?.ok && (
+        <div className="flex items-center gap-2 rounded-xl border border-teal/20 bg-teal/10 p-3 text-sm text-teal">
+          <CheckCircle2 className="h-4 w-4" /> {state.message}
+        </div>
+      )}
+      {state && !state.ok && !state.fieldErrors && (
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+          <AlertCircle className="h-4 w-4" /> {state.error}
+        </div>
+      )}
+
+      <div className="space-y-1.5">
+        <Label className="text-sm font-medium text-foreground">Contraseña actual</Label>
+        <Input name="currentPassword" type="password" required placeholder="••••••••" className={inputCls} />
+        {fieldError("currentPassword") && <p className="text-xs text-red-400">{fieldError("currentPassword")}</p>}
+      </div>
+
+      <div className="space-y-1.5">
+        <Label className="text-sm font-medium text-foreground">Nueva contraseña</Label>
+        <Input name="newPassword" type="password" required placeholder="Mínimo 8 caracteres" className={inputCls} />
+        {fieldError("newPassword") && <p className="text-xs text-red-400">{fieldError("newPassword")}</p>}
+      </div>
+
+      <div className="space-y-1.5">
+        <Label className="text-sm font-medium text-foreground">Confirmar nueva contraseña</Label>
+        <Input name="confirmPassword" type="password" required placeholder="Repite la contraseña" className={inputCls} />
+        {fieldError("confirmPassword") && <p className="text-xs text-red-400">{fieldError("confirmPassword")}</p>}
+      </div>
+
+      <Button type="submit" disabled={isPending}
+        className="h-10 w-full bg-cta font-semibold text-white hover:bg-cta-hover">
+        {isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Cambiando...</> : "Cambiar contraseña"}
+      </Button>
+    </form>
+  )
+}

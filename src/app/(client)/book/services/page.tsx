@@ -1,0 +1,123 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { redirect } from "next/navigation"
+import { getServiceCategories } from "@/server/queries/service.queries"
+import { BookingStepper } from "@/components/booking/booking-stepper"
+import {
+  Droplets, Disc3, CircleDot, ScanSearch,
+  Wrench, ArrowLeft, Clock, ChevronRight,
+} from "lucide-react"
+import type { LucideIcon } from "lucide-react"
+
+export const metadata: Metadata = { title: "Elegir servicio" }
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  Wrench:         Droplets,
+  CircleAlert:    Disc3,
+  Circle:         CircleDot,
+  ClipboardCheck: ScanSearch,
+}
+
+function CategoryIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = ICON_MAP[name] ?? Wrench
+  return <Icon className={className} />
+}
+
+export default async function BookServicesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ vehicleId?: string; categoryId?: string }>
+}) {
+  const params = await searchParams
+  if (!params.vehicleId) redirect("/book")
+
+  const categories = await getServiceCategories()
+
+  if (params.categoryId) {
+    const cat = categories.find((c) => c.id === params.categoryId)
+    if (!cat) redirect(`/book/services?vehicleId=${params.vehicleId}`)
+
+    return (
+      <div className="mx-auto max-w-lg px-4 py-6">
+        <BookingStepper current={2} />
+
+        <Link href={`/book/services?vehicleId=${params.vehicleId}`}
+          className="mb-4 flex items-center gap-1.5 text-sm text-white/30 transition-colors hover:text-white"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Volver
+        </Link>
+
+        <h1 className="mb-1 text-xl font-bold text-white">¿Qué servicio necesitas?</h1>
+        <p className="mb-5 text-sm text-white/40">Selecciona el tipo de trabajo a realizar.</p>
+
+        <div className="mb-4 flex items-center gap-3">
+          <div className="h-px flex-1 bg-white/[0.06]" />
+          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+            <CategoryIcon name={cat.icon} className="h-3.5 w-3.5" />
+            {cat.name}
+          </span>
+          <div className="h-px flex-1 bg-white/[0.06]" />
+        </div>
+
+        <div className="space-y-2">
+          {cat.services.map((svc) => (
+            <Link
+              key={svc.id}
+              href={`/book/confirm?vehicleId=${params.vehicleId}&serviceId=${svc.id}`}
+              className="group flex items-center justify-between rounded-2xl border border-white/[0.07] bg-card p-4 transition-all hover:border-primary/30 hover:bg-primary/[0.04] active:scale-[0.99]"
+            >
+              <div className="flex-1 pr-4">
+                <p className="font-semibold text-white group-hover:text-primary transition-colors">
+                  {svc.name}
+                </p>
+                <p className="mt-0.5 text-sm leading-snug text-white/40">{svc.description}</p>
+                <span className="mt-2 flex items-center gap-1 text-xs text-white/25">
+                  <Clock className="h-3 w-3" />
+                  {svc.durationMin} min
+                </span>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="font-bold text-white">{svc.price.toFixed(2)} €</span>
+                <ChevronRight className="h-4 w-4 text-white/20 group-hover:text-primary transition-colors" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="mx-auto max-w-lg px-4 py-6">
+      <BookingStepper current={2} />
+
+      <Link href="/book"
+        className="mb-4 flex items-center gap-1.5 text-sm text-white/30 transition-colors hover:text-white"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        Volver
+      </Link>
+
+      <h1 className="mb-1 text-xl font-bold text-white">Tipo de Intervención</h1>
+      <p className="mb-6 text-sm text-white/40">Selecciona la categoría de servicio que necesitas.</p>
+
+      <div className="grid grid-cols-2 gap-3">
+        {categories.map((cat) => (
+          <Link
+            key={cat.id}
+            href={`/book/services?vehicleId=${params.vehicleId}&categoryId=${cat.id}`}
+            className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/[0.07] bg-card px-4 py-7 text-center transition-all hover:border-primary/30 hover:bg-primary/[0.05] active:scale-95"
+          >
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/15 bg-primary/10 transition-colors group-hover:bg-primary/20">
+              <CategoryIcon name={cat.icon} className="h-7 w-7 text-primary" />
+            </div>
+            <span className="text-sm font-semibold text-white/80 group-hover:text-white transition-colors">
+              {cat.name}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}

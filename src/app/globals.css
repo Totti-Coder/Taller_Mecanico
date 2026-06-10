@@ -103,6 +103,13 @@
   input, textarea, select {
     cursor: pointer;
   }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px oklch(0.16 0 0) inset !important;
+    -webkit-text-fill-color: oklch(0.97 0 0) !important;
+    caret-color: oklch(0.97 0 0);
+  }
 }
 
 /* ── Admin: mismo sistema carbón + rojo que el cliente ──────────────────── */

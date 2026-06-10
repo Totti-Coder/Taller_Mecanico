@@ -33,6 +33,14 @@ export async function loginAction(
   const ip        = await getIP()
   const userAgent = await getUserAgent()
 
+  // Consultamos el rol antes de hacer signIn para saber a dónde redirigir
+  const email = (formData.get("email") as string ?? "").trim().toLowerCase()
+  const userRecord = await prisma.user.findUnique({
+    where:  { email },
+    select: { role: true },
+  })
+  const redirectTo = userRecord?.role === "ADMIN" ? "/admin" : "/dashboard"
+
   try {
     /**
      * NextAuth v5 — patrón correcto para Server Actions:
@@ -41,9 +49,9 @@ export async function loginAction(
      *   viaja como NEXT_REDIRECT y debe propagarse a Next.js)
      */
     await signIn("credentials", {
-      email:      formData.get("email"),
-      password:   formData.get("password"),
-      redirectTo: "/dashboard",
+      email:    formData.get("email"),
+      password: formData.get("password"),
+      redirectTo,
     })
   } catch (error) {
     if (error instanceof AuthError) {
@@ -54,7 +62,7 @@ export async function loginAction(
         success:   false,
         detail:    { reason: error.type },
       })
-      return { ok: false, error: "Email o contraseña incorrectos.", submitted: { email: (formData.get("email") as string) ?? "" } }
+      return { ok: false, error: "Email o contraseña incorrectos.", submitted: { email } }
     }
 
     // Relanzar NEXT_REDIRECT (login exitoso) y cualquier otro error real

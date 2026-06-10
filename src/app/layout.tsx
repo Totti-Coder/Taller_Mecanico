@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Geist } from "next/font/google"
 import "./globals.css"
 import { WORKSHOP } from "@/lib/constants"
+import { SplashScreen } from "@/components/shared/splash-screen"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
 
@@ -17,9 +18,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // dark class applies our brand palette globally via .dark CSS selector
     <html lang="es" className={`${geist.variable} dark`} suppressHydrationWarning>
       <body className="min-h-screen bg-background font-sans antialiased">
+        <SplashScreen />
         {children}
       </body>
     </html>

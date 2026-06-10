@@ -1,16 +1,11 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { LoginForm } from "@/components/auth/login-form"
+import { AvailabilityWidget } from "@/components/auth/availability-widget"
 import { WORKSHOP } from "@/lib/constants"
-import { ArrowLeft, CalendarCheck, ShieldCheck, ClipboardList } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 
 export const metadata: Metadata = { title: "Iniciar sesión" }
-
-const TRUST_SIGNALS = [
-  { icon: CalendarCheck, text: "Reserva tu cita en menos de 2 minutos" },
-  { icon: ShieldCheck,   text: "Tus datos protegidos y cifrados" },
-  { icon: ClipboardList, text: "Historial completo de tu vehículo" },
-]
 
 export default function LoginPage() {
   return (
@@ -41,45 +36,38 @@ export default function LoginPage() {
             <h2 className="mb-3 text-[1.75rem] font-black leading-tight tracking-tight text-white">
               Tu taller de confianza,<br />siempre disponible.
             </h2>
-            <p className="text-sm leading-relaxed text-white/40">
-              Gestiona tus citas, revisa el historial de tu vehículo y
-              mantén todo bajo control desde cualquier dispositivo.
-            </p>
           </div>
 
-          {/* Trust signals */}
-          <div className="relative z-10 space-y-3">
-            {TRUST_SIGNALS.map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/[0.08]">
-                  <Icon className="h-4 w-4 text-primary/80" />
-                </div>
-                <span className="text-sm text-white/50">{text}</span>
-              </div>
-            ))}
+          {/* Availability widget */}
+          <div className="relative z-10">
+            <AvailabilityWidget />
           </div>
+
         </aside>
 
         {/* ── RIGHT: Form panel ────────────────────────────────────────────── */}
         <main className="flex flex-1 flex-col justify-center bg-background px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
 
-          {/* Back button — mobile only */}
-          <Link
-            href="/"
-            className="group mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white/80 transition-all hover:border-white/30 hover:bg-white/10 hover:text-white lg:hidden"
-          >
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
-            Volver al inicio
-          </Link>
+          {/* Mobile top section */}
+          <div className="mb-6 lg:hidden">
+            <Link
+              href="/"
+              className="group mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white/80 transition-all hover:border-white/30 hover:bg-white/10 hover:text-white"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
+              Volver al inicio
+            </Link>
+            <h2 className="mb-4 text-2xl font-black leading-tight tracking-tight text-white">
+              Tu taller de confianza,<br />siempre disponible.
+            </h2>
+            <AvailabilityWidget />
+          </div>
 
           {/* Header */}
           <div className="mb-5">
             <h1 className="text-2xl font-black tracking-tight text-white">
               Bienvenido de nuevo
             </h1>
-            <p className="mt-1 text-sm text-white/40">
-              Accede a tu cuenta para gestionar tus citas
-            </p>
           </div>
 
           {/* Form card */}
@@ -87,30 +75,18 @@ export default function LoginPage() {
             <LoginForm />
           </div>
 
-          {/* Trust signals — mobile only */}
-          <div className="mt-6 space-y-2.5 lg:hidden">
-            {TRUST_SIGNALS.map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-3">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/[0.08]">
-                  <Icon className="h-3.5 w-3.5 text-primary/80" />
-                </div>
-                <span className="text-xs text-white/40">{text}</span>
-              </div>
-            ))}
-          </div>
-
           {/* Footer */}
           <div className="mt-5 space-y-2 text-center">
-            <p className="text-sm text-white/40">
-              ¿No tienes cuenta?{" "}
-              <Link href="/register" className="font-bold text-primary hover:underline">
-                Regístrate gratis
-              </Link>
-            </p>
             <p className="text-sm text-white/30">
               ¿Olvidaste tu contraseña?{" "}
               <Link href="/forgot-password" className="font-bold text-white hover:underline">
                 Recupérala aquí
+              </Link>
+            </p>
+            <p className="text-sm text-white/40">
+              ¿No tienes cuenta?{" "}
+              <Link href="/register" className="font-bold text-primary hover:underline">
+                Regístrate gratis
               </Link>
             </p>
           </div>

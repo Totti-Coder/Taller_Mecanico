@@ -50,7 +50,7 @@ export type FuelType = "GASOLINE" | "DIESEL" | "ELECTRIC" | "HYBRID"
 
 export type ActionState<T = void> =
   | { ok: true; data: T; message?: string }
-  | { ok: false; error: string; fieldErrors?: Record<string, string[]> }
+  | { ok: false; error: string; fieldErrors?: Record<string, string[]>; submitted?: Record<string, string> }
 
 // ── Available time slots ─────────────────────────────────────────────────────
 

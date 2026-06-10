@@ -100,12 +100,20 @@ export default function LoginPage() {
           </div>
 
           {/* Footer */}
-          <p className="mt-5 text-center text-sm text-white/40">
-            ¿No tienes cuenta?{" "}
-            <Link href="/register" className="font-bold text-primary hover:underline">
-              Regístrate gratis
-            </Link>
-          </p>
+          <div className="mt-5 space-y-2 text-center">
+            <p className="text-sm text-white/40">
+              ¿No tienes cuenta?{" "}
+              <Link href="/register" className="font-bold text-primary hover:underline">
+                Regístrate gratis
+              </Link>
+            </p>
+            <p className="text-sm text-white/30">
+              ¿Olvidaste tu contraseña?{" "}
+              <Link href="/forgot-password" className="font-bold text-white hover:underline">
+                Recupérala aquí
+              </Link>
+            </p>
+          </div>
         </main>
       </div>
     </div>

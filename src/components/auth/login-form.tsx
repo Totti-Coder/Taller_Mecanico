@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect, useState } from "react"
 import { loginAction } from "@/server/actions/auth.actions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -9,6 +9,13 @@ import { AlertCircle, Loader2 } from "lucide-react"
 
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, undefined)
+  const [inputKey, setInputKey] = useState(0)
+
+  useEffect(() => {
+    if (state) setInputKey(k => k + 1)
+  }, [state])
+
+  const submitted = state?.ok === false ? state.submitted : undefined
 
   return (
     <form action={formAction} className="space-y-4">
@@ -24,9 +31,11 @@ export function LoginForm() {
           Email
         </Label>
         <Input
+          key={inputKey}
           id="email" name="email" type="email"
           autoComplete="email" required
           placeholder="tu@email.com"
+          defaultValue={submitted?.email ?? ""}
           className="h-10 bg-surface-2 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:ring-primary/20"
         />
       </div>

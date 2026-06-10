@@ -54,7 +54,7 @@ export async function loginAction(
         success:   false,
         detail:    { reason: error.type },
       })
-      return { ok: false, error: "Email o contraseña incorrectos." }
+      return { ok: false, error: "Email o contraseña incorrectos.", submitted: { email: (formData.get("email") as string) ?? "" } }
     }
 
     // Relanzar NEXT_REDIRECT (login exitoso) y cualquier otro error real

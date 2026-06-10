@@ -1,14 +1,13 @@
 import { PrismaClient } from "@/generated/prisma/client"
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3"
+import { PrismaPg } from "@prisma/adapter-pg"
+import { Pool } from "pg"
 
-// Prisma 7 requires a driver adapter.
-// For production swap this for @prisma/adapter-pg + pg.
 function createPrismaClient() {
   const url = process.env.DATABASE_URL
   if (!url) throw new Error("DATABASE_URL is not set")
 
-  const dbPath = url.replace(/^file:/, "")
-  const adapter = new PrismaBetterSqlite3({ url: dbPath })
+  const pool = new Pool({ connectionString: url })
+  const adapter = new PrismaPg(pool)
   return new PrismaClient({ adapter })
 }
 

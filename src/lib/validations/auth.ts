@@ -72,6 +72,18 @@ export const changePasswordSchema = z
     path:    ["newPassword"],
   })
 
+// Used in reset-password (no currentPassword field)
+export const resetPasswordSchema = z
+  .object({
+    newPassword:     passwordSchema,
+    confirmPassword: z.string(),
+  })
+  .refine((d) => d.newPassword === d.confirmPassword, {
+    message: "Las contraseñas no coinciden",
+    path:    ["confirmPassword"],
+  })
+
 export type LoginInput          = z.infer<typeof loginSchema>
 export type RegisterInput       = z.infer<typeof registerSchema>
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>
+export type ResetPasswordInput  = z.infer<typeof resetPasswordSchema>

@@ -4,7 +4,8 @@ import { auth } from "@/lib/auth"
 import { getVehiclesByUser } from "@/server/queries/vehicle.queries"
 import { BookingStepper } from "@/components/booking/booking-stepper"
 import { redirect } from "next/navigation"
-import { Car, Plus, ArrowRight } from "lucide-react"
+import { Car, Plus, ArrowRight, CheckCircle2, XCircle } from "lucide-react"
+import { WORKSHOP } from "@/lib/constants"
 
 export const metadata: Metadata = { title: "Reservar cita" }
 
@@ -12,15 +13,46 @@ const FUEL_LABELS: Record<string, string> = {
   GASOLINE: "Gasolina", DIESEL: "Diésel", ELECTRIC: "Eléctrico", HYBRID: "Híbrido",
 }
 
+function getWorkshopStatus() {
+  const now  = new Date()
+  const hour = now.getHours()
+  const day  = now.getDay()
+
+  if (day === 0) return { open: false, line1: "Cerrado hoy (Domingo)", line2: "Abrimos el lunes a las 9:00h" }
+  if (day === 6) {
+    if (hour >= WORKSHOP.hours.open && hour < WORKSHOP.hours.satClose)
+      return { open: true,  line1: "Abierto — Sábado", line2: `Cierra a las ${WORKSHOP.hours.satClose}:00h` }
+    return { open: false, line1: "Cerrado (Sábado tarde)", line2: "Abrimos el lunes a las 9:00h" }
+  }
+  if (hour >= WORKSHOP.hours.open && hour < WORKSHOP.hours.close)
+    return { open: true,  line1: "Abierto", line2: `Cierra a las ${WORKSHOP.hours.close}:00h` }
+  if (hour < WORKSHOP.hours.open)
+    return { open: false, line1: "Cerrado ahora", line2: `Abre hoy a las ${WORKSHOP.hours.open}:00h` }
+  return { open: false, line1: "Cerrado", line2: "Abrimos mañana a las 9:00h" }
+}
+
 export default async function BookVehiclePage() {
   const session  = await auth()
   const vehicles = await getVehiclesByUser(session!.user.id)
+  const ws       = getWorkshopStatus()
 
   if (vehicles.length === 0) redirect("/vehicles")
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
       <BookingStepper current={1} />
+
+      {/* Workshop status */}
+      <div className="mb-6 rounded-2xl border border-white/[0.07] bg-card p-4">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-white/30">Estado del taller</p>
+        <div className="flex items-center gap-2.5">
+          {ws.open
+            ? <CheckCircle2 className="h-5 w-5 text-green-400" />
+            : <XCircle      className="h-5 w-5 text-white/30" />}
+          <p className={`text-lg font-bold ${ws.open ? "text-green-400" : "text-white/60"}`}>{ws.line1}</p>
+        </div>
+        <p className="mt-1 text-sm text-white/30">{ws.line2}</p>
+      </div>
 
       <div className="mb-6">
         <h1 className="mb-1 text-xl font-bold text-white">¿Con qué vehículo vienes?</h1>

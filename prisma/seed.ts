@@ -88,6 +88,24 @@ async function main() {
 
   const history: ApptData[] = [
     {
+      scheduledAt: daysAgo(1080, 10, 0),
+      serviceId:   sITV.id,
+      status:      AppointmentStatus.COMPLETED,
+      adminNotes:  "Primera revision pre-ITV. Vehiculo en buen estado general. Km entrada: 18.000.",
+    },
+    {
+      scheduledAt: daysAgo(900, 9, 0),
+      serviceId:   sAceite.id,
+      status:      AppointmentStatus.COMPLETED,
+      adminNotes:  "Cambio aceite 5W-30. Sin anomalias. Km entrada: 24.000.",
+    },
+    {
+      scheduledAt: daysAgo(810, 11, 0),
+      serviceId:   sFiltroA.id,
+      status:      AppointmentStatus.COMPLETED,
+      adminNotes:  "Sustitucion filtro de aire. Km entrada: 27.500.",
+    },
+    {
       scheduledAt: daysAgo(720, 9, 30),
       serviceId:   sMantComp.id,
       status:      AppointmentStatus.COMPLETED,
@@ -145,6 +163,11 @@ async function main() {
       scheduledAt: daysFuture(7, 10, 0),
       serviceId:   sAceite.id,
       status:      AppointmentStatus.CONFIRMED,
+    },
+    {
+      scheduledAt: daysFuture(21, 11, 30),
+      serviceId:   sITV.id,
+      status:      AppointmentStatus.PENDING,
     },
   ]
 

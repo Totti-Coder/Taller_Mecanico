@@ -35,7 +35,7 @@ export default async function VehicleHistoryPage({
       success:   false,
       detail:    { reason: "insufficient_role", required: "ADMIN" },
     })
-    redirect("/login")
+    redirect("/")
   }
 
   const { vehicleId } = await params

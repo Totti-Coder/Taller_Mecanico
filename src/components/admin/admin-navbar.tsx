@@ -1,10 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { logoutAction } from "@/server/actions/auth.actions"
-import { LayoutDashboard, CalendarDays, Car, LogOut } from "lucide-react"
+import { LayoutDashboard, CalendarDays, Users, Wrench, LogOut } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 type NavLink = { href: string; label: string; icon: typeof LayoutDashboard }
@@ -12,66 +11,62 @@ type NavLink = { href: string; label: string; icon: typeof LayoutDashboard }
 const ADMIN_LINKS: NavLink[] = [
   { href: "/admin",              label: "Panel",     icon: LayoutDashboard },
   { href: "/admin/appointments", label: "Citas",     icon: CalendarDays    },
-  { href: "/admin/vehicles",     label: "Vehículos", icon: Car             },
+  { href: "/admin/clients",      label: "Clientes",  icon: Users           },
+  { href: "/admin/services",     label: "Servicios", icon: Wrench          },
 ]
 
 export function AdminNavbar({ userName }: { userName: string }) {
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 hidden border-b border-white/[0.06] bg-background/95 backdrop-blur-md md:block">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
+    <aside className="hidden md:flex w-52 shrink-0 flex-col h-screen sticky top-0 border-r border-white/[0.06] bg-background">
 
-        {/* Brand / Logo */}
-        <Link href="/admin" className="flex shrink-0 items-center gap-3">
-          <Image
-            src="/logo-vilcon.png"
-            alt="Vilcon Electromecánica"
-            width={36}
-            height={36}
-            className="rounded-sm object-contain"
-            priority
-          />
-          <span className="hidden text-sm font-bold tracking-tight text-white lg:block">
-            Vilcon Electromecánica
-          </span>
-        </Link>
+      {/* Brand */}
+      <div className="flex h-14 shrink-0 items-center border-b border-white/[0.06] px-4">
+        <span className="text-sm font-bold tracking-tight text-white">
+          Vilcon Electromecánica
+        </span>
+      </div>
 
-        {/* Nav links */}
-        <nav className="flex items-center gap-0.5">
-          {ADMIN_LINKS.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href || (href !== "/admin" && pathname.startsWith(href))
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all",
-                  active
-                    ? "bg-primary text-white"
-                    : "text-white/50 hover:bg-white/[0.06] hover:text-white"
-                )}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {label}
-              </Link>
-            )
-          })}
-        </nav>
+      {/* Nav links */}
+      <nav className="flex-1 space-y-0.5 p-3">
+        {ADMIN_LINKS.map(({ href, label, icon: Icon }) => {
+          const active = pathname === href || (href !== "/admin" && pathname.startsWith(href))
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={cn(
+                "flex w-full items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium transition-all",
+                active
+                  ? "bg-primary text-white"
+                  : "text-white/50 hover:bg-white hover:text-background"
+              )}
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              {label}
+            </Link>
+          )
+        })}
+      </nav>
 
-        {/* User + logout */}
+      {/* User + logout */}
+      <div className="shrink-0 border-t border-white/[0.06] p-3">
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5">
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">
+          <Link
+            href="/admin/profile"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 transition-colors hover:border-transparent hover:bg-white hover:text-background group"
+          >
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-xs font-bold text-white/50 transition-colors group-hover:bg-black/10 group-hover:text-background">
               {userName.charAt(0).toUpperCase()}
             </div>
-            <span className="text-sm text-white/50">{userName}</span>
-          </div>
+            <span className="truncate text-sm text-white/50 transition-colors group-hover:text-background">{userName}</span>
+          </Link>
 
           <form action={logoutAction}>
             <button
               type="submit"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-white/30 transition-colors hover:bg-red-500/10 hover:text-red-400"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/30 transition-colors hover:bg-white hover:text-background"
               title="Cerrar sesión"
             >
               <LogOut className="h-4 w-4" />
@@ -79,6 +74,6 @@ export function AdminNavbar({ userName }: { userName: string }) {
           </form>
         </div>
       </div>
-    </header>
+    </aside>
   )
 }

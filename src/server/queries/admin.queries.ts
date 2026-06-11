@@ -95,3 +95,58 @@ export function getVehicleHistory(vehicleId: string) {
     },
   })
 }
+
+/** All clients with vehicle + appointment counts */
+export function getAdminClients(search?: string) {
+  const q = search?.trim() || undefined
+  return prisma.user.findMany({
+    where: {
+      role: "CLIENT" as never,
+      ...(q && {
+        OR: [
+          { name:  { contains: q, mode: "insensitive" } },
+          { email: { contains: q, mode: "insensitive" } },
+          { phone: { contains: q, mode: "insensitive" } },
+        ],
+      }),
+    },
+    include: {
+      _count: { select: { vehicles: true, appointments: true } },
+    },
+    orderBy: { createdAt: "desc" },
+  })
+}
+
+/** Single client with vehicles and recent appointments */
+export function getAdminClient(clientId: string) {
+  return prisma.user.findUnique({
+    where: { id: clientId },
+    include: {
+      vehicles: {
+        include: { _count: { select: { appointments: true } } },
+        orderBy: { createdAt: "desc" },
+      },
+      appointments: {
+        include: {
+          service: { include: { category: true } },
+          vehicle: true,
+        },
+        orderBy: { scheduledAt: "desc" },
+        take: 30,
+      },
+    },
+  })
+}
+
+/** All service categories with all services (including inactive) */
+export function getAdminServices() {
+  return prisma.serviceCategory.findMany({
+    include: {
+      services: {
+        include: { _count: { select: { appointments: true } } },
+        orderBy: { price: "asc" },
+      },
+    },
+    orderBy: { name: "asc" },
+  })
+}

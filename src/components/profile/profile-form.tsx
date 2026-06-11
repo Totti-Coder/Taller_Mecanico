@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect, useState } from "react"
 import { updateProfileAction, changePasswordAction } from "@/server/actions/profile.actions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -59,11 +59,16 @@ export function ProfileForm({ user }: { user: User }) {
 
 export function PasswordForm() {
   const [state, formAction, isPending] = useActionState(changePasswordAction, undefined)
+  const [formKey, setFormKey] = useState(0)
+
+  useEffect(() => {
+    if (state?.ok) setFormKey(k => k + 1)
+  }, [state])
 
   const fieldError = (f: string) => state && !state.ok ? state.fieldErrors?.[f]?.[0] : undefined
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form key={formKey} action={formAction} className="space-y-4">
       {state?.ok && (
         <div className="flex items-center gap-2 rounded-xl border border-teal/20 bg-teal/10 p-3 text-sm text-teal">
           <CheckCircle2 className="h-4 w-4" /> {state.message}
@@ -83,7 +88,7 @@ export function PasswordForm() {
 
       <div className="space-y-1.5">
         <Label className="text-sm font-medium text-foreground">Nueva contraseña</Label>
-        <Input name="newPassword" type="password" required placeholder="Mínimo 8 caracteres" className={inputCls} />
+        <Input name="newPassword" type="password" required placeholder="Mínimo 12 caracteres" className={inputCls} />
         {fieldError("newPassword") && <p className="text-xs text-red-400">{fieldError("newPassword")}</p>}
       </div>
 

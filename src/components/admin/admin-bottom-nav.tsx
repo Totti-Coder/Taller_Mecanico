@@ -2,8 +2,9 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, CalendarDays, Users, Wrench } from "lucide-react"
+import { LayoutDashboard, CalendarDays, Users, Wrench, LogOut } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { logoutAction } from "@/server/actions/auth.actions"
 
 const ITEMS = [
   { href: "/admin",              label: "Panel",     icon: LayoutDashboard },
@@ -39,6 +40,17 @@ export function AdminBottomNav() {
             </Link>
           )
         })}
+
+        {/* Logout */}
+        <form action={logoutAction} className="flex flex-1">
+          <button
+            type="submit"
+            className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[10px] font-semibold text-white/50 transition-all hover:text-red-400"
+          >
+            <LogOut className="h-5 w-5" />
+            Salir
+          </button>
+        </form>
       </div>
     </nav>
   )

@@ -103,7 +103,8 @@ const nextConfig: NextConfig = {
   // Add your machine’s LAN IP here if it changes (check `ipconfig`).
   ...(process.env.NODE_ENV === "development" && {
     allowedDevOrigins: [
-      "192.168.1.137",   // current dev machine LAN IP
+      "192.168.1.137",   // dev machine LAN IP
+      "192.168.1.133",   // second device (phone/tablet)
       "localhost",
       "127.0.0.1",
     ],

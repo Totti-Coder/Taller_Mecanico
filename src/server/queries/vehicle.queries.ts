@@ -13,3 +13,15 @@ export function getVehicleById(id: string, userId: string) {
     where: { id, userId },
   })
 }
+
+export function getVehicleWithHistory(id: string, userId: string) {
+  return prisma.vehicle.findFirst({
+    where: { id, userId },
+    include: {
+      appointments: {
+        include: { service: { include: { category: true } } },
+        orderBy: { scheduledAt: "desc" },
+      },
+    },
+  })
+}

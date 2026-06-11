@@ -138,6 +138,45 @@ export function getAdminClient(clientId: string) {
   })
 }
 
+/** KPI stats for the admin dashboard */
+export async function getAdminStats() {
+  const now = new Date()
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1)
+  const todayStart = startOfDay(now)
+  const todayEnd   = endOfDay(now)
+
+  const [
+    totalClients,
+    totalVehicles,
+    allCompletedWithPrice,
+    monthCompletedWithPrice,
+    todayCount,
+  ] = await Promise.all([
+    prisma.user.count({ where: { role: "CLIENT" as never } }),
+    prisma.vehicle.count(),
+    prisma.appointment.findMany({
+      where:  { status: "COMPLETED" },
+      select: { service: { select: { price: true } } },
+    }),
+    prisma.appointment.findMany({
+      where:  { status: "COMPLETED", scheduledAt: { gte: monthStart } },
+      select: { service: { select: { price: true } } },
+    }),
+    prisma.appointment.count({
+      where: { scheduledAt: { gte: todayStart, lte: todayEnd } },
+    }),
+  ])
+
+  return {
+    totalClients,
+    totalVehicles,
+    totalRevenue:       allCompletedWithPrice.reduce((s, a) => s + a.service.price, 0),
+    thisMonthRevenue:   monthCompletedWithPrice.reduce((s, a) => s + a.service.price, 0),
+    completedCount:     allCompletedWithPrice.length,
+    todayAppointments:  todayCount,
+  }
+}
+
 /** All service categories with all services (including inactive) */
 export function getAdminServices() {
   return prisma.serviceCategory.findMany({

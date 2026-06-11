@@ -6,26 +6,12 @@ import type { ActionState } from "@/types"
 import { z } from "zod"
 import bcrypt from "bcryptjs"
 import { revalidatePath } from "next/cache"
+import { changePasswordSchema } from "@/lib/validations/auth"
 
 const profileSchema = z.object({
   name:  z.string().min(2, "Mínimo 2 caracteres").trim(),
   phone: z.string().regex(/^[6-9]\d{8}$/, "Teléfono español inválido").optional().or(z.literal("")),
 })
-
-const passwordSchema = z
-  .object({
-    currentPassword: z.string().min(1, "Introduce tu contraseña actual"),
-    newPassword: z
-      .string()
-      .min(8, "Mínimo 8 caracteres")
-      .regex(/[A-Za-z]/, "Debe contener al menos una letra")
-      .regex(/[0-9]/,    "Debe contener al menos un número"),
-    confirmPassword: z.string(),
-  })
-  .refine((d) => d.newPassword === d.confirmPassword, {
-    message: "Las contraseñas no coinciden",
-    path: ["confirmPassword"],
-  })
 
 async function requireAuth() {
   const session = await auth()
@@ -66,7 +52,7 @@ export async function changePasswordAction(
 ): Promise<ActionState> {
   const user = await requireAuth()
 
-  const parsed = passwordSchema.safeParse({
+  const parsed = changePasswordSchema.safeParse({
     currentPassword: formData.get("currentPassword"),
     newPassword:     formData.get("newPassword"),
     confirmPassword: formData.get("confirmPassword"),

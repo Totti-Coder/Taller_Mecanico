@@ -41,6 +41,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const user = await prisma.user.findUnique({ where: { email } })
         if (!user) return null
 
+        // Cuenta bloqueada (brute-force o bloqueo manual del admin)
+        if (user.lockedUntil && user.lockedUntil > new Date()) return null
+
         // Comparar contraseña
         const valid = await bcrypt.compare(password, user.password)
         if (!valid) return null

@@ -126,17 +126,17 @@ export default async function AdminPage() {
       </div>
 
       {/* ── Status counters ────────────────────────────────────────────────── */}
-      <div className="mb-10 grid grid-cols-5 gap-2">
+      <div className="mb-10 grid grid-cols-2 gap-2 sm:grid-cols-5">
         {(Object.entries(STATUS_CONFIG) as [AppointmentStatus, (typeof STATUS_CONFIG)[AppointmentStatus]][]).map(
-          ([status, cfg]) => (
+          ([status, cfg], i, arr) => (
             <Link
               key={status}
               href={`/admin/appointments?status=${status}`}
-              className={`group flex flex-col gap-2 rounded-xl border bg-white/[0.01] p-3 transition-all hover:bg-white/[0.03] ${cfg.border}`}
+              className={`group flex flex-col gap-2 rounded-xl border bg-white/[0.01] p-4 transition-all hover:bg-white/[0.03] sm:p-3 ${cfg.border} ${i === arr.length - 1 ? "col-span-2 sm:col-span-1" : ""}`}
             >
               <div className={`h-1.5 w-5 rounded-full ${cfg.dot} opacity-60 transition-opacity group-hover:opacity-100`} />
-              <span className="text-xl font-black text-white">{statusCounts[status] ?? 0}</span>
-              <span className="text-[9px] font-semibold uppercase tracking-wider text-white/35 leading-tight">{cfg.label}</span>
+              <span className="text-2xl font-black text-white sm:text-xl">{statusCounts[status] ?? 0}</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-white/35 leading-tight sm:text-[9px]">{cfg.label}</span>
             </Link>
           )
         )}

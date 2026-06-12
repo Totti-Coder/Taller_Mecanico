@@ -16,8 +16,10 @@ model User {
   name         String
   phone        String?
   role         Role          @default(CLIENT)
-  failedLogins Int           @default(0)   // brute-force counter
-  lockedUntil  DateTime?                   // account lock after N failures
+  failedLogins      Int       @default(0)
+  lockedUntil       DateTime?
+  resetToken        String?   @unique       // SHA-256(raw token), null after use
+  resetTokenExpiry  DateTime?
   vehicles     Vehicle[]
   appointments Appointment[]
   auditLogs    AuditLog[]

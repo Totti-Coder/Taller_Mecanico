@@ -1,18 +1,20 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import Link from "next/link"
-import {
-  Clock, Droplets, Disc3, CircleDot, ScanSearch, ArrowRight,
-} from "lucide-react"
+import { Clock, ArrowRight } from "lucide-react"
 import { WORKSHOP } from "@/lib/constants"
 import { NavBar } from "@/components/layout/navbar"
 import { BookCtaButton } from "@/components/layout/book-cta-button"
+import { ServiceCardsSection } from "@/components/landing/service-cards-section"
+import { getServiceCategories } from "@/server/queries/service.queries"
 
 export default async function HomePage() {
   const session = await auth()
   if (session?.user) {
     redirect(session.user.role === "ADMIN" ? "/admin" : "/dashboard")
   }
+
+  const categories = await getServiceCategories()
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -47,24 +49,7 @@ export default async function HomePage() {
           <p className="mb-10 text-center text-sm text-muted-foreground">
             Precio fijo y garantía de calidad en cada intervención.
           </p>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {[
-              { icon: Droplets,   label: "Mantenimiento", desc: "Aceite, filtros, revisiones" },
-              { icon: Disc3,      label: "Frenos",        desc: "Pastillas, discos, líquido" },
-              { icon: CircleDot,  label: "Neumáticos",    desc: "Montaje, equilibrado" },
-              { icon: ScanSearch, label: "Revisión",      desc: "Pre-ITV, diagnosis" },
-            ].map(({ icon: Icon, label, desc }) => (
-              <div key={label} className="group flex flex-col items-center gap-3 rounded-2xl border border-white/[0.07] bg-surface p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_8px_24px_rgba(220,38,38,0.08)]">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/10 bg-primary/[0.08] transition-all duration-300 group-hover:border-primary/30 group-hover:bg-primary/15 group-hover:shadow-[0_0_16px_rgba(220,38,38,0.15)]">
-                  <Icon className="h-6 w-6 text-primary transition-transform duration-300 group-hover:scale-110" />
-                </div>
-                <div>
-                  <p className="font-bold text-foreground">{label}</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">{desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ServiceCardsSection categories={categories} />
         </div>
       </section>
 

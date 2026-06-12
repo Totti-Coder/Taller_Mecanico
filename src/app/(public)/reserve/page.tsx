@@ -1,5 +1,4 @@
 import type { Metadata }        from "next"
-import Link                       from "next/link"
 import { auth }                   from "@/lib/auth"
 import { redirect }               from "next/navigation"
 import { getServiceCategories }   from "@/server/queries/service.queries"
@@ -65,25 +64,14 @@ export default async function ReservePage() {
 
       <NavBar />
 
-      {/* Content */}
-      <main className="mx-auto w-full max-w-2xl px-4 py-8">
-        <div className="mb-7">
-          <h1 className="mb-1 text-xl font-black text-white">Reserva tu cita</h1>
-          <p className="text-sm text-white/40">
-            Sin registro. Recibirás un enlace para confirmar tu reserva en esta misma pantalla.
-          </p>
+      <main className="mx-auto w-full max-w-6xl px-6 pt-14 pb-8 md:px-10">
+        <div className="mb-6">
+          <h1 className="text-2xl font-black tracking-tight text-white">Reservar cita</h1>
+          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Sin registro</p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.07] bg-card p-5">
-          <GuestForm categories={categories} bookedSlots={bookedSlots} />
-        </div>
+        <GuestForm categories={categories} bookedSlots={bookedSlots} />
 
-        <p className="mt-4 text-center text-sm text-white/50">
-          ¿Eres nuevo?{" "}
-          <Link href="/register" className="font-semibold text-white/80 hover:text-white hover:underline">
-            Crea una cuenta gratis
-          </Link>
-        </p>
       </main>
     </div>
   )

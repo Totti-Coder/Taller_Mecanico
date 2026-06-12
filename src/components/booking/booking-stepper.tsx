@@ -2,7 +2,14 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { Check } from "lucide-react"
 
-export function BookingStepper({ current, vehicleId }: { current: 1 | 2 | 3; vehicleId?: string }) {
+type Props = {
+  current: 1 | 2 | 3
+  vehicleId?: string
+  /** When provided, completed steps become clickable buttons instead of links */
+  onStepClick?: (step: number) => void
+}
+
+export function BookingStepper({ current, vehicleId, onStepClick }: Props) {
   const STEPS = [
     { n: 1, label: "Vehículo",     href: "/book" },
     { n: 2, label: "Servicio",     href: vehicleId ? `/book/services?vehicleId=${vehicleId}` : "/book/services" },
@@ -27,27 +34,39 @@ export function BookingStepper({ current, vehicleId }: { current: 1 | 2 | 3; veh
             </div>
           )
 
+          const doneCircle = done ? (
+            onStepClick ? (
+              <button type="button" onClick={() => onStepClick(step.n)} className="transition-opacity hover:opacity-70">
+                {circle}
+              </button>
+            ) : (
+              <Link href={step.href} className="transition-opacity hover:opacity-70">
+                {circle}
+              </Link>
+            )
+          ) : circle
+
+          const doneLabel = done ? (
+            onStepClick ? (
+              <button type="button" onClick={() => onStepClick(step.n)} className="transition-colors hover:text-primary">
+                {step.label}
+              </button>
+            ) : (
+              <Link href={step.href} className="transition-colors hover:text-primary">
+                {step.label}
+              </Link>
+            )
+          ) : step.label
+
           return (
             <li key={step.n} className="flex items-center">
               <div className="flex flex-col items-center">
-                {done ? (
-                  <Link href={step.href} className="transition-opacity hover:opacity-70">
-                    {circle}
-                  </Link>
-                ) : (
-                  circle
-                )}
+                {doneCircle}
                 <span className={cn(
                   "mt-1.5 text-[10px] font-semibold uppercase tracking-wide",
                   active ? "text-primary" : done ? "text-primary/50" : "text-white/30"
                 )}>
-                  {done ? (
-                    <Link href={step.href} className="transition-colors hover:text-primary">
-                      {step.label}
-                    </Link>
-                  ) : (
-                    step.label
-                  )}
+                  {doneLabel}
                 </span>
               </div>
               {i < STEPS.length - 1 && (

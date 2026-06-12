@@ -37,7 +37,7 @@ export function BottomNav({ role = "CLIENT" }: { role?: "CLIENT" | "ADMIN" }) {
       <div
         style={{ width: "80%", margin: "0 auto" }}
         className={cn(
-          "flex items-center justify-around rounded-full border border-white/10 bg-black/60 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-300",
+          "flex items-center justify-around rounded-full border border-border bg-background/90 backdrop-blur-md shadow-md transition-all duration-300",
           shrunk ? "px-2 py-1" : "px-2 py-1.5"
         )}
       >
@@ -50,7 +50,7 @@ export function BottomNav({ role = "CLIENT" }: { role?: "CLIENT" | "ADMIN" }) {
               className={cn(
                 "flex flex-1 flex-col items-center justify-center rounded-full font-semibold transition-all duration-300",
                 shrunk ? "gap-0 py-1.5" : "gap-0.5 py-2",
-                active ? "bg-primary text-white" : "text-white/70 hover:text-white"
+                active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
               )}
             >
               <Icon className="h-5 w-5" />

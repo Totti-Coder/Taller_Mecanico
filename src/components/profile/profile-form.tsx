@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { AlertCircle, CheckCircle2, Loader2, Eye, EyeOff } from "lucide-react"
 
-const inputCls = "h-10 bg-surface-2 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-teal focus-visible:ring-teal/20"
+const inputCls = "h-10 bg-muted/40 border-border text-foreground placeholder:text-muted-foreground/50 focus-visible:border-primary/40 focus-visible:ring-primary/10"
 
 type User = { name: string; email: string; phone?: string | null }
 
@@ -19,12 +19,12 @@ export function ProfileForm({ user }: { user: User }) {
   return (
     <form action={formAction} className="space-y-4">
       {state?.ok && (
-        <div className="flex items-center gap-2 rounded-xl border border-teal/20 bg-teal/10 p-3 text-sm text-teal">
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-600">
           <CheckCircle2 className="h-4 w-4" /> {state.message}
         </div>
       )}
       {state && !state.ok && !state.fieldErrors && (
-        <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600">
           <AlertCircle className="h-4 w-4" /> {state.error}
         </div>
       )}
@@ -32,7 +32,7 @@ export function ProfileForm({ user }: { user: User }) {
       <div className="space-y-1.5">
         <Label className="text-sm font-medium text-foreground">Nombre completo</Label>
         <Input name="name" defaultValue={user.name} required className={inputCls} />
-        {fieldError("name") && <p className="text-xs text-red-400">{fieldError("name")}</p>}
+        {fieldError("name") && <p className="text-xs text-red-600">{fieldError("name")}</p>}
       </div>
 
       <div className="space-y-1.5">
@@ -46,11 +46,11 @@ export function ProfileForm({ user }: { user: User }) {
           Teléfono <span className="text-muted-foreground">(opcional)</span>
         </Label>
         <Input name="phone" type="tel" defaultValue={user.phone ?? ""} placeholder="600 000 000" className={inputCls} />
-        {fieldError("phone") && <p className="text-xs text-red-400">{fieldError("phone")}</p>}
+        {fieldError("phone") && <p className="text-xs text-red-600">{fieldError("phone")}</p>}
       </div>
 
       <Button type="submit" disabled={isPending}
-        className="h-10 w-full bg-teal font-semibold text-background hover:bg-teal/90">
+        className="h-10 w-full bg-primary font-semibold text-primary-foreground hover:bg-primary/90">
         {isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Guardando...</> : "Guardar cambios"}
       </Button>
     </form>
@@ -72,12 +72,12 @@ function PasswordInput({ name, placeholder, error }: { name: string; placeholder
         <button
           type="button"
           onClick={() => setShow(s => !s)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 transition-colors hover:text-white/60"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 transition-colors hover:text-muted-foreground"
         >
           {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
       </div>
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
   )
 }
@@ -95,12 +95,12 @@ export function PasswordForm() {
   return (
     <form key={formKey} action={formAction} className="space-y-4">
       {state?.ok && (
-        <div className="flex items-center gap-2 rounded-xl border border-teal/20 bg-teal/10 p-3 text-sm text-teal">
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-600">
           <CheckCircle2 className="h-4 w-4" /> {state.message}
         </div>
       )}
       {state && !state.ok && !state.fieldErrors && (
-        <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600">
           <AlertCircle className="h-4 w-4" /> {state.error}
         </div>
       )}
@@ -108,7 +108,7 @@ export function PasswordForm() {
       <div className="space-y-1.5">
         <Label className="text-sm font-medium text-foreground">Contraseña actual</Label>
         <Input name="currentPassword" type="password" required placeholder="••••••••" className={inputCls} />
-        {fieldError("currentPassword") && <p className="text-xs text-red-400">{fieldError("currentPassword")}</p>}
+        {fieldError("currentPassword") && <p className="text-xs text-red-600">{fieldError("currentPassword")}</p>}
       </div>
 
       <div className="space-y-1.5">
@@ -122,7 +122,7 @@ export function PasswordForm() {
       </div>
 
       <Button type="submit" disabled={isPending}
-        className="h-10 w-full bg-cta font-semibold text-white hover:bg-cta-hover">
+        className="h-10 w-full bg-primary font-semibold text-primary-foreground hover:bg-primary/90">
         {isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Cambiando...</> : "Cambiar contraseña"}
       </Button>
     </form>

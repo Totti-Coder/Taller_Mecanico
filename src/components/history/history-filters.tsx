@@ -40,13 +40,13 @@ export function HistoryFilters() {
     <div className="space-y-3">
       {/* Search */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/25" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/40" />
         <input
           type="text"
           placeholder="Buscar por servicio, matrícula…"
           defaultValue={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="h-10 w-full rounded-xl border border-white/[0.08] bg-white/[0.04] pl-10 pr-4 text-sm text-white placeholder:text-white/25 focus:border-white/20 focus:outline-none focus:ring-0"
+          className="h-10 w-full rounded-xl border border-border bg-muted/40 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-primary/40 focus:outline-none focus:ring-0"
         />
       </div>
 
@@ -58,8 +58,8 @@ export function HistoryFilters() {
             onClick={() => setStatus(f.value)}
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
               current === f.value
-                ? "bg-primary text-white"
-                : "bg-white/[0.06] text-white/50 hover:bg-white/[0.10] hover:text-white/80"
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             {f.label}

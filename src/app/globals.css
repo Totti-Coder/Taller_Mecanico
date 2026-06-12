@@ -10,9 +10,9 @@
   --color-brand-dim: oklch(0.52 0.24 27 / 0.12);
   --color-cta:       oklch(0.52 0.24 27);        /* mismo rojo para CTA      */
   --color-cta-hover: oklch(0.47 0.24 27);        /* rojo oscuro en hover     */
-  --color-surface:   oklch(0.12 0 0);            /* #1a1a1a carbón tarjeta   */
-  --color-surface-2: oklch(0.16 0 0);            /* #232323 carbón elevado   */
-  --color-base:      oklch(0.08 0 0);            /* #111111 fondo principal  */
+  --color-surface:   oklch(0.97 0 0);            /* #f7f7f7 tarjeta clara     */
+  --color-surface-2: oklch(0.94 0 0);            /* #f0f0f0 elevado claro     */
+  --color-base:      oklch(1 0 0);               /* #ffffff fondo principal  */
 }
 
 /* ── Tailwind bridge (maps CSS vars → tw utilities) ─────────────────────── */
@@ -52,7 +52,7 @@
   --card-foreground:      oklch(0.145 0 0);
   --popover:              oklch(1 0 0);
   --popover-foreground:   oklch(0.145 0 0);
-  --primary:              oklch(0.205 0 0);
+  --primary:              oklch(0.52 0.24 27);   /* #e31e24 rojo */
   --primary-foreground:   oklch(0.985 0 0);
   --secondary:            oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -90,6 +90,11 @@
   --radius:               0.75rem;
 }
 
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-10px) rotate(3deg); }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -108,9 +113,9 @@
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0px 1000px oklch(0.16 0 0) inset !important;
-    -webkit-text-fill-color: oklch(0.97 0 0) !important;
-    caret-color: oklch(0.97 0 0);
+    -webkit-box-shadow: 0 0 0px 1000px oklch(1 0 0) inset !important;
+    -webkit-text-fill-color: oklch(0.145 0 0) !important;
+    caret-color: oklch(0.145 0 0);
   }
 }
 
@@ -142,3 +147,4 @@
 
 /* ── Admin: mismo sistema carbón + rojo que el cliente ──────────────────── */
 /* Sin override: el panel admin hereda .dark directamente.                   */
+

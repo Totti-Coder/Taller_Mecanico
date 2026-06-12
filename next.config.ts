@@ -107,6 +107,7 @@ const nextConfig: NextConfig = {
       "192.168.1.133",   // second device (phone/tablet)
       "localhost",
       "127.0.0.1",
+      "fraying-tint-botanical.ngrok-free.dev",
     ],
   }),
 }

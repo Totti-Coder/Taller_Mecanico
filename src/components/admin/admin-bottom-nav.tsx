@@ -21,7 +21,7 @@ export function AdminBottomNav() {
       className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
       style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
     >
-      <div style={{ width: "90%", margin: "0 auto" }} className="flex items-center justify-around rounded-full border border-white/10 bg-black/60 backdrop-blur-md px-2 py-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+      <div style={{ width: "90%", margin: "0 auto" }} className="flex items-center justify-around rounded-full border border-border bg-background/90 backdrop-blur-md px-2 py-1.5 shadow-md">
         {ITEMS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || (href !== "/admin" && pathname.startsWith(href))
           return (
@@ -31,8 +31,8 @@ export function AdminBottomNav() {
               className={cn(
                 "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[10px] font-semibold transition-all",
                 active
-                  ? "bg-primary text-white"
-                  : "text-white/70 hover:text-white"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               <Icon className="h-5 w-5" />
@@ -45,7 +45,7 @@ export function AdminBottomNav() {
         <form action={logoutAction} className="flex flex-1">
           <button
             type="submit"
-            className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[10px] font-semibold text-white/50 transition-all hover:text-red-400"
+            className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[10px] font-semibold text-muted-foreground transition-all hover:text-red-500"
           >
             <LogOut className="h-5 w-5" />
             Salir

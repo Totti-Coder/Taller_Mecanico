@@ -14,7 +14,7 @@ export function AdminProfileButton() {
       href="/admin/profile"
       className={cn(
         "flex items-center justify-center transition-colors",
-        active ? "text-primary" : "text-white/70 hover:text-white"
+        active ? "text-primary" : "text-muted-foreground hover:text-foreground"
       )}
     >
       <User className="h-6 w-6" />

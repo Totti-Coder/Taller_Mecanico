@@ -25,10 +25,10 @@ function getCategoryIcon(name: string): LucideIcon {
 // ── Per-category accent colours (index-based, cycles) ─────────────────────
 
 const ACCENTS = [
-  { glow: "rgba(220,38,38,0.18)",   ring: "border-red-500/30",    iconBg: "bg-red-500/10",    iconText: "text-red-400",    pill: "bg-red-500/10 text-red-300"    },
-  { glow: "rgba(59,130,246,0.18)",  ring: "border-blue-500/30",   iconBg: "bg-blue-500/10",   iconText: "text-blue-400",   pill: "bg-blue-500/10 text-blue-300"  },
-  { glow: "rgba(245,158,11,0.18)",  ring: "border-amber-500/30",  iconBg: "bg-amber-500/10",  iconText: "text-amber-400",  pill: "bg-amber-500/10 text-amber-300"},
-  { glow: "rgba(16,185,129,0.18)",  ring: "border-emerald-500/30",iconBg: "bg-emerald-500/10",iconText: "text-emerald-400",pill: "bg-emerald-500/10 text-emerald-300"},
+  { glow: "rgba(220,38,38,0.18)",   ring: "border-red-400/40",    iconBg: "bg-red-50",    iconText: "text-red-600",    pill: "bg-red-500/10 text-red-300"    },
+  { glow: "rgba(59,130,246,0.18)",  ring: "border-blue-400/40",   iconBg: "bg-blue-50",   iconText: "text-blue-600",   pill: "bg-blue-500/10 text-blue-300"  },
+  { glow: "rgba(245,158,11,0.18)",  ring: "border-amber-400/40",  iconBg: "bg-amber-50",  iconText: "text-amber-600",  pill: "bg-amber-500/10 text-amber-300"},
+  { glow: "rgba(16,185,129,0.18)",  ring: "border-emerald-400/40",iconBg: "bg-emerald-50",iconText: "text-emerald-600",pill: "bg-emerald-500/10 text-emerald-300"},
 ]
 
 // ── Modal ──────────────────────────────────────────────────────────────────
@@ -163,7 +163,7 @@ export function ServiceCardsSection({ categories }: { categories: ServiceCategor
               key={cat.id}
               type="button"
               onClick={() => setOpen(cat)}
-              className="group flex flex-col items-center gap-3 rounded-2xl border border-white/[0.07] bg-surface p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_8px_24px_rgba(220,38,38,0.08)] cursor-pointer"
+              className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_8px_24px_rgba(220,38,38,0.12)] cursor-pointer"
             >
               <div className={cn(
                 "flex h-12 w-12 items-center justify-center rounded-xl border transition-all duration-300 group-hover:shadow-[0_0_16px_rgba(220,38,38,0.15)]",

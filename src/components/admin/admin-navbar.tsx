@@ -19,11 +19,11 @@ export function AdminNavbar({ userName }: { userName: string }) {
   const pathname = usePathname()
 
   return (
-    <aside className="hidden md:flex w-52 shrink-0 flex-col h-screen sticky top-0 border-r border-white/[0.06] bg-background">
+    <aside className="hidden md:flex w-52 shrink-0 flex-col h-screen sticky top-0 border-r border-border bg-background">
 
       {/* Brand */}
-      <div className="flex h-14 shrink-0 items-center border-b border-white/[0.06] px-4">
-        <span className="text-sm font-bold tracking-tight text-white">
+      <div className="flex h-14 shrink-0 items-center border-b border-border px-4">
+        <span className="text-sm font-bold tracking-tight text-foreground">
           Vilcon Electromecánica
         </span>
       </div>
@@ -39,8 +39,8 @@ export function AdminNavbar({ userName }: { userName: string }) {
               className={cn(
                 "flex w-full items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium transition-all",
                 active
-                  ? "bg-primary text-white"
-                  : "text-white/50 hover:bg-white hover:text-background"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -51,22 +51,22 @@ export function AdminNavbar({ userName }: { userName: string }) {
       </nav>
 
       {/* User + logout */}
-      <div className="shrink-0 border-t border-white/[0.06] p-3">
+      <div className="shrink-0 border-t border-border p-3">
         <div className="flex items-center gap-2">
           <Link
             href="/admin/profile"
-            className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 transition-colors hover:border-transparent hover:bg-white hover:text-background group"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-1.5 transition-colors hover:border-transparent hover:bg-muted hover:text-foreground group"
           >
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-xs font-bold text-white/50 transition-colors group-hover:bg-black/10 group-hover:text-background">
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
               {userName.charAt(0).toUpperCase()}
             </div>
-            <span className="truncate text-sm text-white/50 transition-colors group-hover:text-background">{userName}</span>
+            <span className="truncate text-sm text-muted-foreground transition-colors group-hover:text-foreground">{userName}</span>
           </Link>
 
           <form action={logoutAction}>
             <button
               type="submit"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/30 transition-colors hover:bg-white hover:text-background"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               title="Cerrar sesión"
             >
               <LogOut className="h-4 w-4" />

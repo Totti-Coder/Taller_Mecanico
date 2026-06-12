@@ -42,19 +42,19 @@ export function HistoryColumn({ appointments }: { appointments: Appt[] }) {
 
   return (
     <div ref={topRef} className="flex flex-col md:sticky md:top-8 md:max-h-[70vh]">
-      <p className="mb-2 shrink-0 text-xs font-semibold uppercase tracking-widest text-white/30">
+      <p className="mb-2 shrink-0 text-xs font-semibold uppercase tracking-widest text-muted-foreground/60">
         Historial
       </p>
 
       {appointments.length > 0 && (
         <Link
           href="/history"
-          className="group mb-4 flex w-full items-center justify-between rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3 transition-colors hover:border-white/20 hover:bg-white/[0.08]"
+          className="group mb-4 flex w-full items-center justify-between rounded-xl border border-border bg-muted/50 px-4 py-3 transition-colors hover:border-border hover:bg-muted"
         >
-          <span className="text-sm font-semibold text-white/70 transition-colors group-hover:text-white">
+          <span className="text-sm font-semibold text-foreground/70 transition-colors group-hover:text-foreground">
             Ver todo el historial
           </span>
-          <ArrowRight className="h-4 w-4 text-white/40 transition-colors group-hover:text-white/70" />
+          <ArrowRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground/70" />
         </Link>
       )}
 
@@ -64,24 +64,24 @@ export function HistoryColumn({ appointments }: { appointments: Appt[] }) {
         {hasMore && (
           <button
             onClick={loadMore}
-            className="group mt-3 flex w-full items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 transition-colors hover:border-white/[0.12] hover:bg-white/[0.04]"
+            className="group mt-3 flex w-full items-center justify-between rounded-xl border border-border bg-muted/20 px-4 py-3 transition-colors hover:border-border hover:bg-muted/40"
           >
-            <span className="text-sm font-medium text-white/40 transition-colors group-hover:text-white/70">
+            <span className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground/70">
               Ver {Math.min(remaining, PAGE_SIZE)} más
             </span>
-            <ChevronDown className="h-4 w-4 text-white/20 transition-colors group-hover:text-white/50" />
+            <ChevronDown className="h-4 w-4 text-muted-foreground/40 transition-colors group-hover:text-muted-foreground" />
           </button>
         )}
 
         {!hasMore && expanded && (
           <button
             onClick={showLess}
-            className="group mt-3 flex w-full items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 transition-colors hover:border-white/[0.12] hover:bg-white/[0.04]"
+            className="group mt-3 flex w-full items-center justify-between rounded-xl border border-border bg-muted/20 px-4 py-3 transition-colors hover:border-border hover:bg-muted/40"
           >
-            <span className="text-sm font-medium text-white/40 transition-colors group-hover:text-white/70">
+            <span className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground/70">
               Ver menos
             </span>
-            <ChevronUp className="h-4 w-4 text-white/20 transition-colors group-hover:text-white/50" />
+            <ChevronUp className="h-4 w-4 text-muted-foreground/40 transition-colors group-hover:text-muted-foreground" />
           </button>
         )}
 

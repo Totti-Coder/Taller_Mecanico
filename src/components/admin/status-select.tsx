@@ -39,7 +39,7 @@ export function StatusSelect({ appointmentId, currentStatus }: Props) {
 
   return (
     <div className="flex items-center gap-1.5">
-      {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin text-gray-400" />}
+      {isPending && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
       <Select value={value} onValueChange={handleChange} disabled={isPending}>
         <SelectTrigger className="h-7 w-36 text-xs">
           <SelectValue />

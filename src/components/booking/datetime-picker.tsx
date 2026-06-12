@@ -54,17 +54,17 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
           type="button"
           onClick={() => handleWeekChange(-5)}
           disabled={weekStart <= addDays(today, 1)}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] text-white/40 transition-colors hover:border-white/20 hover:text-white disabled:opacity-25"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-border hover:text-foreground disabled:opacity-25"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
-        <span className="text-sm font-medium text-white/60">
+        <span className="text-sm font-medium text-muted-foreground">
           {format(days[0], "d MMM", { locale: es })} – {format(days[4], "d MMM yyyy", { locale: es })}
         </span>
         <button
           type="button"
           onClick={() => handleWeekChange(5)}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] text-white/40 transition-colors hover:border-white/20 hover:text-white"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-border hover:text-foreground"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -83,7 +83,7 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
                 "flex flex-col items-center rounded-xl border py-3 transition-all",
                 isActive
                   ? "border-primary bg-primary/10 text-primary"
-                  : "border-white/[0.06] bg-white/[0.02] text-white/50 hover:border-white/[0.14] hover:text-white/80"
+                  : "border-border bg-muted/30 text-muted-foreground hover:border-primary/30 hover:text-foreground"
               )}
             >
               <span className="text-[9px] font-semibold uppercase tracking-widest">
@@ -108,7 +108,7 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
             { label: "Tarde",   hours: AFTERNOON_HOURS },
           ].map(({ label, hours }) => (
             <div key={label}>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-white/30">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60">
                 {label}
               </p>
               <div className="grid grid-cols-4 gap-2">
@@ -124,9 +124,9 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
                       onClick={() => onSelect(iso)}
                       className={cn(
                         "rounded-xl py-3 text-sm font-semibold transition-all",
-                        booked && "cursor-not-allowed bg-white/[0.03] text-white/15",
-                        !booked && sel  && "bg-primary text-white",
-                        !booked && !sel && "border border-white/[0.06] bg-white/[0.02] text-white/50 hover:border-primary/30 hover:bg-primary/[0.07] hover:text-white"
+                        booked && "cursor-not-allowed bg-muted/30 text-muted-foreground/30",
+                        !booked && sel  && "bg-primary text-primary-foreground",
+                        !booked && !sel && "border border-border bg-muted/30 text-muted-foreground hover:border-primary/30 hover:bg-primary/[0.07] hover:text-foreground"
                       )}
                     >
                       {time}
@@ -138,8 +138,8 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
           ))}
         </div>
       ) : (
-        <div className="flex items-center justify-center rounded-xl border border-dashed border-white/[0.06] py-8">
-          <p className="text-sm text-white/25">Selecciona un día para ver los horarios</p>
+        <div className="flex items-center justify-center rounded-xl border border-dashed border-border py-8">
+          <p className="text-sm text-muted-foreground/50">Selecciona un día para ver los horarios</p>
         </div>
       )}
     </div>

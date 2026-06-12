@@ -21,7 +21,7 @@ export function LoginForm() {
   return (
     <form action={formAction} className="space-y-4">
       {state && !state.ok && (
-        <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600">
           <AlertCircle className="h-4 w-4 shrink-0" />
           {state.error}
         </div>
@@ -37,7 +37,7 @@ export function LoginForm() {
           autoComplete="email" required
           placeholder="tu@email.com"
           defaultValue={submitted?.email ?? ""}
-          className="h-10 bg-surface-2 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:ring-primary/20"
+          className="h-10 border-border bg-muted/40 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:ring-primary/20"
         />
       </div>
 
@@ -50,12 +50,12 @@ export function LoginForm() {
             id="password" name="password" type={showPassword ? "text" : "password"}
             autoComplete="current-password" required
             placeholder="••••••••"
-            className="h-10 bg-surface-2 border-white/10 pr-10 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:ring-primary/20"
+            className="h-10 border-border bg-muted/40 pr-10 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:ring-primary/20"
           />
           <button
             type="button"
             onClick={() => setShowPassword(s => !s)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 transition-colors hover:text-white/60"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 transition-colors hover:text-muted-foreground"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -65,7 +65,7 @@ export function LoginForm() {
       <Button
         type="submit"
         disabled={isPending}
-        className="mt-1 h-11 w-full bg-gradient-to-b from-primary to-primary/80 font-semibold text-white ring-1 ring-inset ring-white/10 transition-all duration-150 hover:from-primary/95 hover:to-primary/75 active:scale-[0.98] active:from-primary/90 active:to-primary/70 disabled:opacity-60"
+        className="mt-1 h-11 w-full bg-gradient-to-b from-primary to-primary/80 font-semibold text-primary-foreground transition-all duration-150 hover:from-primary/95 hover:to-primary/75 active:scale-[0.98] active:from-primary/90 active:to-primary/70 disabled:opacity-60"
       >
         {isPending
           ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Entrando...</>

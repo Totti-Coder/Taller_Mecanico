@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import { createVehicleAction } from "@/server/actions/vehicle.actions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -22,6 +22,8 @@ const inputCls =
 
 export function VehicleForm({ onSuccess }: { onSuccess?: () => void }) {
   const [state, formAction, isPending] = useActionState(createVehicleAction, undefined)
+  const [fuelType, setFuelType] = useState("GASOLINE")
+  const handleFuelChange = (v: string | null) => { if (v) setFuelType(v) }
 
   if (state?.ok && onSuccess) onSuccess()
 
@@ -68,9 +70,9 @@ export function VehicleForm({ onSuccess }: { onSuccess?: () => void }) {
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label className="text-xs font-semibold uppercase tracking-wide text-white/40">Combustible</Label>
-          <Select name="fuelType" defaultValue="GASOLINE">
+          <Select name="fuelType" value={fuelType} onValueChange={handleFuelChange}>
             <SelectTrigger className="h-10 w-full border-white/[0.08] bg-secondary text-white focus-visible:border-primary/40 focus-visible:ring-primary/10">
-              <SelectValue />
+              <SelectValue>{FUEL_TYPES.find(f => f.value === fuelType)?.label}</SelectValue>
             </SelectTrigger>
             <SelectContent>
               {FUEL_TYPES.map((f) => (

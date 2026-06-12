@@ -1,16 +1,18 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import { registerAction } from "@/server/actions/auth.actions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { AlertCircle, Loader2 } from "lucide-react"
+import { AlertCircle, Loader2, Eye, EyeOff } from "lucide-react"
 
 const inputCls = "h-10 bg-surface-2 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:ring-primary/20"
 
 export function RegisterForm() {
   const [state, formAction, isPending] = useActionState(registerAction, undefined)
+  const [showPassword, setShowPassword]        = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
   const fieldError = (field: string) =>
     state && !state.ok ? state.fieldErrors?.[field]?.[0] : undefined
@@ -46,13 +48,23 @@ export function RegisterForm() {
 
       <div className="space-y-1.5">
         <Label htmlFor="password" className="text-sm font-medium text-foreground">Contraseña</Label>
-        <Input id="password" name="password" type="password" autoComplete="new-password" required placeholder="Mínimo 8 caracteres" className={inputCls} />
+        <div className="relative">
+          <Input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="new-password" required placeholder="Mínimo 8 caracteres" className={`${inputCls} pr-10`} />
+          <button type="button" onClick={() => setShowPassword(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 transition-colors hover:text-white/60">
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </div>
         {fieldError("password") && <p className="text-xs text-red-400">{fieldError("password")}</p>}
       </div>
 
       <div className="space-y-1.5">
         <Label htmlFor="confirmPassword" className="text-sm font-medium text-foreground">Confirmar contraseña</Label>
-        <Input id="confirmPassword" name="confirmPassword" type="password" required placeholder="Repite la contraseña" className={inputCls} />
+        <div className="relative">
+          <Input id="confirmPassword" name="confirmPassword" type={showConfirmPassword ? "text" : "password"} required placeholder="Repite la contraseña" className={`${inputCls} pr-10`} />
+          <button type="button" onClick={() => setShowConfirmPassword(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 transition-colors hover:text-white/60">
+            {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </div>
         {fieldError("confirmPassword") && <p className="text-xs text-red-400">{fieldError("confirmPassword")}</p>}
       </div>
 

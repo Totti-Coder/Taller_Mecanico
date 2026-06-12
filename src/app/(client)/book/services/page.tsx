@@ -33,22 +33,28 @@ export default async function BookServicesPage({
 
   const categories = await getServiceCategories()
 
+  /* ── Service list within a category ── */
   if (params.categoryId) {
     const cat = categories.find((c) => c.id === params.categoryId)
     if (!cat) redirect(`/book/services?vehicleId=${params.vehicleId}`)
 
     return (
-      <div className="mx-auto max-w-lg px-4 py-6">
+      <div className="mx-auto max-w-6xl px-6 pt-14 pb-8 md:px-10">
+        <div className="mb-6">
+          <h1 className="text-2xl font-black tracking-tight text-white">Reservar cita</h1>
+          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Nueva cita</p>
+        </div>
+        <div className="mx-auto max-w-2xl">
         <BookingStepper current={2} />
 
         <Link href={`/book/services?vehicleId=${params.vehicleId}`}
-          className="mb-4 flex items-center gap-1.5 text-sm text-white/30 transition-colors hover:text-white"
+          className="mt-6 mb-4 flex items-center gap-1.5 text-sm text-white/30 transition-colors hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           Volver
         </Link>
 
-        <h1 className="mb-1 text-xl font-bold text-white">¿Qué servicio necesitas?</h1>
+        <h2 className="mb-1 text-xl font-bold text-white">¿Qué servicio necesitas?</h2>
         <p className="mb-5 text-sm text-white/40">Selecciona el tipo de trabajo a realizar.</p>
 
         <div className="mb-4 flex items-center gap-3">
@@ -68,9 +74,7 @@ export default async function BookServicesPage({
               className="group flex items-center justify-between rounded-2xl border border-white/[0.07] bg-card p-4 transition-all hover:border-primary/30 hover:bg-primary/[0.04] active:scale-[0.99]"
             >
               <div className="flex-1 pr-4">
-                <p className="font-semibold text-white group-hover:text-primary transition-colors">
-                  {svc.name}
-                </p>
+                <p className="font-semibold text-white group-hover:text-primary transition-colors">{svc.name}</p>
                 <p className="mt-0.5 text-sm leading-snug text-white/40">{svc.description}</p>
                 <span className="mt-2 flex items-center gap-1 text-xs text-white/25">
                   <Clock className="h-3 w-3" />
@@ -84,22 +88,22 @@ export default async function BookServicesPage({
             </Link>
           ))}
         </div>
+        </div>
       </div>
     )
   }
 
+  /* ── Category grid ── */
   return (
-    <div className="mx-auto max-w-lg px-4 py-6">
+    <div className="mx-auto max-w-6xl px-6 pt-14 pb-8 md:px-10">
+      <div className="mb-6">
+        <h1 className="text-2xl font-black tracking-tight text-white">Reservar cita</h1>
+        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Nueva cita</p>
+      </div>
+      <div className="mx-auto max-w-2xl">
       <BookingStepper current={2} />
 
-      <Link href="/book"
-        className="mb-4 flex items-center gap-1.5 text-sm text-white/30 transition-colors hover:text-white"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Volver
-      </Link>
-
-      <h1 className="mb-1 text-xl font-bold text-white">Tipo de Intervención</h1>
+      <h2 className="mt-6 mb-1 text-xl font-bold text-white">Tipo de Intervención</h2>
       <p className="mb-6 text-sm text-white/40">Selecciona la categoría de servicio que necesitas.</p>
 
       <div className="grid grid-cols-2 gap-3">
@@ -117,6 +121,7 @@ export default async function BookServicesPage({
             </span>
           </Link>
         ))}
+      </div>
       </div>
     </div>
   )

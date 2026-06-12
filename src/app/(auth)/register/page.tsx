@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { RegisterForm } from "@/components/auth/register-form"
-import { AvailabilityWidget } from "@/components/auth/availability-widget"
+import { NavBar } from "@/components/layout/navbar"
 import { WORKSHOP } from "@/lib/constants"
 import { ArrowLeft, CalendarCheck, ShieldCheck, ClipboardList } from "lucide-react"
 
@@ -15,7 +15,9 @@ const TRUST_SIGNALS = [
 
 export default function RegisterPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-4 lg:py-8">
+    <div className="flex min-h-screen flex-col bg-background">
+      <NavBar actionLabel="Reservar sin cuenta" actionHref="/reserve" />
+      <div className="flex flex-1 items-center justify-center px-4 py-4 lg:py-8">
 
       {/* Ambient background glow */}
       <div className="pointer-events-none fixed bottom-0 left-0 h-[480px] w-[480px] -translate-x-1/3 translate-y-1/3 rounded-full bg-primary/8 blur-[100px]" />
@@ -31,14 +33,6 @@ export default function RegisterPage() {
 
           {/* Top */}
           <div className="relative z-10">
-            <Link
-              href="/"
-              className="group mb-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white/80 backdrop-blur-sm transition-all hover:border-white/30 hover:bg-white/10 hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
-              Volver al inicio
-            </Link>
-
             <h2 className="mb-3 text-[1.75rem] font-black leading-tight tracking-tight text-white">
               Empieza hoy sin<br />coste alguno.
             </h2>
@@ -46,11 +40,6 @@ export default function RegisterPage() {
               Crea tu cuenta en segundos y reserva tu primera cita de forma
               rápida, sencilla y sin sorpresas en el precio.
             </p>
-          </div>
-
-          {/* Availability widget */}
-          <div className="relative z-10">
-            <AvailabilityWidget />
           </div>
 
           {/* Trust signals */}
@@ -68,15 +57,6 @@ export default function RegisterPage() {
 
         {/* ── RIGHT: Form panel ────────────────────────────────────────────── */}
         <main className="flex flex-1 flex-col justify-center bg-background px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
-
-          {/* Back button — mobile only */}
-          <Link
-            href="/"
-            className="group mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white/80 transition-all hover:border-white/30 hover:bg-white/10 hover:text-white lg:hidden"
-          >
-            <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
-            Volver al inicio
-          </Link>
 
           {/* Header */}
           <div className="mb-5">
@@ -113,6 +93,7 @@ export default function RegisterPage() {
             </Link>
           </p>
         </main>
+      </div>
       </div>
     </div>
   )

@@ -6,6 +6,7 @@ import {
 } from "lucide-react"
 import { WORKSHOP } from "@/lib/constants"
 import { NavBar } from "@/components/layout/navbar"
+import { BookCtaButton } from "@/components/layout/book-cta-button"
 
 export default async function HomePage() {
   const session = await auth()
@@ -35,11 +36,7 @@ export default async function HomePage() {
             Precio cerrado, sin sorpresas.
           </p>
 
-          <Link href="/reserve"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:shadow-primary/30 active:scale-95">
-            Reservar cita
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <BookCtaButton />
         </div>
       </section>
 
@@ -106,10 +103,7 @@ export default async function HomePage() {
           <p className="mb-6 text-xs text-muted-foreground">
             Solicitud media de cita en {WORKSHOP.schedule.avgResponseHours}h
           </p>
-          <Link href="/reserve"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:shadow-primary/30 active:scale-95">
-            Reservar cita <ArrowRight className="h-4 w-4" />
-          </Link>
+          <BookCtaButton />
         </div>
       </section>
 

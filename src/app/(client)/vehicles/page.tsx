@@ -12,15 +12,15 @@ export default async function VehiclesPage() {
   const vehicles = await getVehiclesByUser(session!.user.id)
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
+    <div className="mx-auto max-w-6xl px-6 pt-14 pb-8 md:px-10">
       <div className="mb-8">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Garage</p>
         <h1 className="text-2xl font-black tracking-tight text-white">Mis vehículos</h1>
+        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Garaje</p>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
         {/* Vehicle list */}
-        <div>
+        <div className="lg:sticky lg:top-8 lg:max-h-[70vh] lg:overflow-y-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
           <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/30">
             Registrados ({vehicles.length})
           </p>
@@ -40,7 +40,7 @@ export default async function VehiclesPage() {
         </div>
 
         {/* Add vehicle form */}
-        <div>
+        <div className="lg:sticky lg:top-8 lg:self-start">
           <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/30">
             Añadir vehículo
           </p>

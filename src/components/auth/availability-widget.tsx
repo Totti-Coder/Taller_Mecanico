@@ -73,35 +73,36 @@ async function WidgetContent() {
   const urgent = weekFree > 0 && weekFree <= 5
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4">
-      {/* Subtle gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.05] to-transparent" />
+    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+      {/* Background glows */}
+      <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/10 blur-[40px]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.04] via-transparent to-transparent" />
 
       <div className="relative z-10">
         {/* Header */}
-        <div className="mb-3.5 flex items-center gap-2.5">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+        <div className="mb-4 flex items-center gap-2.5">
+          <span className="relative flex h-2.5 w-2.5 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
           </span>
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-white/45">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-white/60">
             Próximas citas disponibles
           </span>
         </div>
 
         {/* Slot rows */}
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {next.map((s, i) => (
             <div
               key={i}
-              className="flex items-center justify-between rounded-xl border border-white/[0.05] bg-white/[0.03] px-3 py-2"
+              className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.05] px-4 py-2.5"
             >
-              <span className="text-sm text-white/40">{s.label}</span>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-semibold tabular-nums text-white/75">
+              <span className="text-sm font-medium text-white/50">{s.label}</span>
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-base font-bold tabular-nums text-white">
                   {s.time}
                 </span>
-                <span className="rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400">
+                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 ring-1 ring-emerald-500/20">
                   libre
                 </span>
               </div>
@@ -110,11 +111,11 @@ async function WidgetContent() {
         </div>
 
         {/* Footer */}
-        <div className="mt-3 flex items-center gap-1.5 border-t border-white/[0.06] pt-3">
+        <div className="mt-4 flex items-center gap-2 border-t border-white/[0.08] pt-3.5">
           {urgent ? (
             <>
-              <Zap className="h-3.5 w-3.5 shrink-0 text-primary/80" />
-              <span className="text-xs text-primary/70">
+              <Zap className="h-3.5 w-3.5 shrink-0 text-primary" />
+              <span className="text-xs font-medium text-primary/80">
                 {weekFree === 1
                   ? "Última plaza disponible esta semana"
                   : `Solo ${weekFree} plazas disponibles esta semana`}
@@ -122,8 +123,8 @@ async function WidgetContent() {
             </>
           ) : (
             <>
-              <CalendarClock className="h-3.5 w-3.5 shrink-0 text-white/25" />
-              <span className="text-xs text-white/30">
+              <CalendarClock className="h-3.5 w-3.5 shrink-0 text-white/35" />
+              <span className="text-xs text-white/40">
                 Reserva con antelación para asegurar tu cita
               </span>
             </>

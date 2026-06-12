@@ -6,6 +6,7 @@ import { getServiceById } from "@/server/queries/service.queries"
 import { getBookedSlotsRange } from "@/server/queries/appointment.queries"
 import { BookingStepper } from "@/components/booking/booking-stepper"
 import { ConfirmForm } from "@/components/booking/confirm-form"
+import { Car, Wrench, Clock, Bell } from "lucide-react"
 import { addDays } from "date-fns"
 
 export const metadata: Metadata = { title: "Confirmar cita" }
@@ -27,17 +28,83 @@ export default async function BookConfirmPage({
 
   if (!vehicle || !service) redirect("/book")
 
-  // Prefetch ALL booked slots (auth + guest) for the next 30 days
   const bookedSlots = await getBookedSlotsRange(new Date(), addDays(new Date(), 30))
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8">
-      <BookingStepper current={3} />
-      <ConfirmForm
-        vehicle={vehicle}
-        service={service}
-        bookedSlots={bookedSlots}
-      />
+    <div className="mx-auto max-w-6xl px-6 pt-14 pb-8 md:px-10">
+      <div className="mb-6">
+        <h1 className="text-2xl font-black tracking-tight text-white">Reservar cita</h1>
+        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Nueva cita</p>
+      </div>
+      <BookingStepper current={3} vehicleId={params.vehicleId} />
+
+      <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-20 lg:items-start">
+
+        {/* Left: summary card — sticky */}
+        <div className="lg:sticky lg:top-8">
+          <div className="rounded-2xl border border-white/[0.07] bg-card p-6">
+            <p className="mb-5 text-[10px] font-semibold uppercase tracking-widest text-white/30">Resumen</p>
+
+            {/* Vehicle */}
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
+                <Car className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <p className="font-bold text-white">{vehicle.brand} {vehicle.model}</p>
+                <p className="text-xs text-white/40">{vehicle.licensePlate}</p>
+              </div>
+            </div>
+
+            <div className="my-5 border-t border-white/[0.06]" />
+
+            {/* Service */}
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
+                <Wrench className="h-5 w-5 text-primary" />
+              </div>
+              <div className="flex-1">
+                <p className="font-bold text-white">{service.name}</p>
+                <p className="text-xs text-white/40">{service.category.name}</p>
+              </div>
+            </div>
+
+            <div className="my-5 border-t border-white/[0.06]" />
+
+            {/* Price + duration */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-white/50">Precio</span>
+                <span className="font-bold text-white">{service.price.toFixed(2)} €</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <span className="flex items-center gap-1.5 text-white/50">
+                  <Clock className="h-3.5 w-3.5 text-primary/60" />
+                  Duración estimada
+                </span>
+                <span className="font-semibold text-white/70">{service.durationMin} min</span>
+              </div>
+            </div>
+
+            <div className="my-5 border-t border-white/[0.06]" />
+
+            {/* Notice */}
+            <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.12] bg-white/[0.07] px-3 py-3 text-sm font-medium text-white/80">
+              <Bell className="h-4 w-4 shrink-0 text-white/60" />
+              <span>Te avisaremos cuando tu vehículo esté listo</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: date picker + form */}
+        <div>
+          <ConfirmForm
+            vehicle={vehicle}
+            service={service}
+            bookedSlots={bookedSlots}
+          />
+        </div>
+      </div>
     </div>
   )
 }

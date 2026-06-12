@@ -2,14 +2,16 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { LoginForm } from "@/components/auth/login-form"
 import { AvailabilityWidget } from "@/components/auth/availability-widget"
-import { WORKSHOP } from "@/lib/constants"
+import { NavBar } from "@/components/layout/navbar"
 import { ArrowLeft } from "lucide-react"
 
 export const metadata: Metadata = { title: "Iniciar sesión" }
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-4 lg:py-8">
+    <div className="flex min-h-screen flex-col bg-background">
+      <NavBar actionLabel="Reservar sin cuenta" actionHref="/reserve" />
+      <div className="flex flex-1 items-center justify-center px-4 py-4 lg:py-8">
 
       {/* Ambient background glow */}
       <div className="pointer-events-none fixed bottom-0 left-0 h-[480px] w-[480px] -translate-x-1/3 translate-y-1/3 rounded-full bg-primary/8 blur-[100px]" />
@@ -17,29 +19,16 @@ export default function LoginPage() {
       <div className="relative flex w-full max-w-4xl overflow-hidden rounded-3xl border border-white/[0.07] shadow-[0_32px_80px_rgba(0,0,0,0.6)]">
 
         {/* ── LEFT: Brand panel (desktop only) ────────────────────────────── */}
-        <aside className="relative hidden lg:flex lg:w-[46%] flex-col justify-between overflow-hidden bg-surface p-10">
+        <aside className="relative hidden lg:flex lg:w-[46%] flex-col overflow-hidden bg-surface p-10">
 
           <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-primary/10 blur-[70px]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/[0.06] to-transparent" />
           <span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
 
-          {/* Top */}
           <div className="relative z-10">
-            <Link
-              href="/"
-              className="group mb-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white/80 backdrop-blur-sm transition-all hover:border-white/30 hover:bg-white/10 hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
-              Volver al inicio
-            </Link>
-
-            <h2 className="mb-3 text-[1.75rem] font-black leading-tight tracking-tight text-white">
+            <h2 className="mb-6 text-[1.75rem] font-black leading-tight tracking-tight text-white">
               Tu taller de confianza,<br />siempre disponible.
             </h2>
-          </div>
-
-          {/* Availability widget */}
-          <div className="relative z-10">
             <AvailabilityWidget />
           </div>
 
@@ -50,13 +39,6 @@ export default function LoginPage() {
 
           {/* Mobile top section */}
           <div className="mb-6 lg:hidden">
-            <Link
-              href="/"
-              className="group mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-sm font-medium text-white/80 transition-all hover:border-white/30 hover:bg-white/10 hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
-              Volver al inicio
-            </Link>
             <h2 className="mb-4 text-2xl font-black leading-tight tracking-tight text-white">
               Tu taller de confianza,<br />siempre disponible.
             </h2>
@@ -91,6 +73,7 @@ export default function LoginPage() {
             </p>
           </div>
         </main>
+      </div>
       </div>
     </div>
   )

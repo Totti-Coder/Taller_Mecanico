@@ -139,11 +139,12 @@ export function GuestForm({ categories, bookedSlots }: Props) {
       {/* ── STEP 1: Contacto + Vehículo ─────────────────────────────── */}
       {step === 1 && (
         <div className="space-y-5">
-          <div>
-            <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-widest text-white/30">
-              Datos de contacto
-            </p>
-            <div className="mt-3 space-y-3">
+          <div className="grid gap-6 sm:grid-cols-2">
+            {/* Contacto */}
+            <div className="space-y-3">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/30">
+                Datos de contacto
+              </p>
               <div>
                 <Label htmlFor="guestName" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-white/50">
                   <User className="h-3.5 w-3.5" /> Nombre completo <span className="text-red-400">*</span>
@@ -158,7 +159,6 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                 />
                 <FieldError msg={fieldErrors.guestName} />
               </div>
-
               <div>
                 <Label htmlFor="guestEmail" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-white/50">
                   <Mail className="h-3.5 w-3.5" /> Email <span className="text-red-400">*</span>
@@ -174,7 +174,6 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                 />
                 <FieldError msg={fieldErrors.guestEmail} />
               </div>
-
               <div>
                 <Label htmlFor="guestPhone" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-white/50">
                   <Phone className="h-3.5 w-3.5" /> Teléfono <span className="text-white/20 normal-case">(opcional)</span>
@@ -190,28 +189,43 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                 />
               </div>
             </div>
-          </div>
 
-          <div>
-            <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-widest text-white/30">
-              Datos del vehículo
-            </p>
-            <div className="mt-3 space-y-3">
-              <div>
-                <Label htmlFor="plate" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-white/50">
-                  <Hash className="h-3.5 w-3.5" /> Matrícula <span className="text-red-400">*</span>
-                </Label>
-                <Input
-                  id="plate"
-                  value={data.plate}
-                  onChange={e => field("plate", e.target.value.toUpperCase())}
-                  placeholder="1234ABC"
-                  maxLength={10}
-                  className="border-white/[0.08] bg-white/[0.03] font-mono text-white placeholder:text-white/20 focus-visible:border-primary/40"
-                />
-                <FieldError msg={fieldErrors.plate} />
+            {/* Vehículo */}
+            <div className="space-y-3">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/30">
+                Datos del vehículo
+              </p>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <Label htmlFor="plate" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-white/50">
+                    <Hash className="h-3.5 w-3.5" /> Matrícula <span className="text-red-400">*</span>
+                  </Label>
+                  <Input
+                    id="plate"
+                    value={data.plate}
+                    onChange={e => field("plate", e.target.value.toUpperCase())}
+                    placeholder="1234ABC"
+                    maxLength={10}
+                    className="border-white/[0.08] bg-white/[0.03] font-mono text-white placeholder:text-white/20 focus-visible:border-primary/40"
+                  />
+                  <FieldError msg={fieldErrors.plate} />
+                </div>
+                <div>
+                  <Label htmlFor="vehicleYear" className="mb-1.5 text-xs font-semibold text-white/50">
+                    Año <span className="text-white/20 normal-case">(opcional)</span>
+                  </Label>
+                  <Input
+                    id="vehicleYear"
+                    type="number"
+                    value={data.vehicleYear}
+                    onChange={e => field("vehicleYear", e.target.value)}
+                    placeholder={String(new Date().getFullYear())}
+                    min={1960}
+                    max={new Date().getFullYear() + 1}
+                    className="border-white/[0.08] bg-white/[0.03] text-white placeholder:text-white/20 focus-visible:border-primary/40"
+                  />
+                </div>
               </div>
-
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <Label htmlFor="vehicleBrand" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-white/50">
@@ -241,22 +255,6 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                   />
                   <FieldError msg={fieldErrors.vehicleModel} />
                 </div>
-              </div>
-
-              <div>
-                <Label htmlFor="vehicleYear" className="mb-1.5 text-xs font-semibold text-white/50">
-                  Año <span className="text-white/20 normal-case">(opcional)</span>
-                </Label>
-                <Input
-                  id="vehicleYear"
-                  type="number"
-                  value={data.vehicleYear}
-                  onChange={e => field("vehicleYear", e.target.value)}
-                  placeholder={String(new Date().getFullYear())}
-                  min={1960}
-                  max={new Date().getFullYear() + 1}
-                  className="border-white/[0.08] bg-white/[0.03] text-white placeholder:text-white/20 focus-visible:border-primary/40"
-                />
               </div>
             </div>
           </div>

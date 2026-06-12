@@ -6,8 +6,7 @@ import { getServiceCategories }   from "@/server/queries/service.queries"
 import { GuestForm }              from "@/components/booking/guest-form"
 import { addDays }                from "date-fns"
 import { prisma }                 from "@/lib/prisma"
-import { Wrench }                 from "lucide-react"
-import { WORKSHOP }               from "@/lib/constants"
+import { NavBar }                 from "@/components/layout/navbar"
 
 export const metadata: Metadata = {
   title: "Reservar cita sin registro",
@@ -64,25 +63,7 @@ export default async function ReservePage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
 
-      {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
-              <Wrench className="h-4 w-4 text-primary" />
-            </span>
-            <span className="text-sm font-bold tracking-tight text-white">
-              {WORKSHOP.name}
-            </span>
-          </Link>
-          <Link
-            href="/login"
-            className="rounded-lg px-3 py-1.5 text-sm font-medium text-white/40 transition-colors hover:text-white"
-          >
-            Iniciar sesión
-          </Link>
-        </div>
-      </header>
+      <NavBar />
 
       {/* Content */}
       <main className="mx-auto w-full max-w-2xl px-4 py-8">
@@ -97,12 +78,11 @@ export default async function ReservePage() {
           <GuestForm categories={categories} bookedSlots={bookedSlots} />
         </div>
 
-        <p className="mt-4 text-center text-xs text-white/25">
-          ¿Ya tienes cuenta?{" "}
-          <Link href="/login" className="text-primary hover:underline">
-            Inicia sesión
-          </Link>{" "}
-          para gestionar todas tus citas.
+        <p className="mt-4 text-center text-sm text-white/50">
+          ¿Eres nuevo?{" "}
+          <Link href="/register" className="font-semibold text-white/80 hover:text-white hover:underline">
+            Crea una cuenta gratis
+          </Link>
         </p>
       </main>
     </div>

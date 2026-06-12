@@ -3,78 +3,92 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { logoutAction } from "@/server/actions/auth.actions"
-import { Button } from "@/components/ui/button"
-import { Wrench, LayoutDashboard, Car, CalendarPlus, CalendarDays, LogOut } from "lucide-react"
+import { History, Car, CalendarPlus, LogOut } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { WORKSHOP } from "@/lib/constants"
 
-type NavLink = { href: string; label: string; icon: typeof LayoutDashboard; highlight?: boolean }
-type NavbarProps = { userName: string; role: "CLIENT" | "ADMIN" }
 
-const CLIENT_LINKS: NavLink[] = [
-  { href: "/dashboard", label: "Inicio",        icon: LayoutDashboard },
-  { href: "/vehicles",  label: "Mi Vehículo",   icon: Car },
-  { href: "/book",      label: "Reservar cita",  icon: CalendarPlus, highlight: true },
-]
-
-export function Navbar({ userName, role }: NavbarProps) {
-  const pathname   = usePathname()
-  const links      = CLIENT_LINKS
-  const profileHref = "/profile"
+export function Navbar({ userName, vehicleCount = 1 }: { userName: string; role?: "CLIENT" | "ADMIN"; vehicleCount?: number }) {
+  const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 hidden border-b border-white/[0.06] bg-background/95 backdrop-blur-md md:block">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+    <aside className="hidden md:flex w-52 shrink-0 flex-col h-screen sticky top-0 border-r border-white/[0.06] bg-background">
 
-        {/* Brand */}
-        <Link href="/dashboard" className="flex shrink-0 items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-            <Wrench className="h-4 w-4 text-primary" />
-          </span>
-          <span className="text-sm font-bold tracking-tight text-white">
-            {WORKSHOP.name}
-          </span>
+      {/* Brand */}
+      <div className="flex h-14 shrink-0 items-center border-b border-white/[0.06] px-4">
+        <span className="text-sm font-bold tracking-tight text-white">
+          Vilcon Electromecánica
+        </span>
+      </div>
+
+      {/* Nav links */}
+      <nav className="flex-1 space-y-0.5 p-3">
+        {/* Mis citas */}
+        <Link
+          href="/dashboard"
+          className={cn(
+            "flex w-full items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium transition-all",
+            pathname === "/dashboard"
+              ? "bg-primary text-white"
+              : "text-white/50 hover:bg-white hover:text-background"
+          )}
+        >
+          <History className="h-4 w-4 shrink-0" />
+          Mis citas
         </Link>
 
-        {/* Nav */}
-        <nav className="flex items-center gap-0.5">
-          {links.map(({ href, label, icon: Icon, highlight }) => {
-            const active = pathname === href || pathname.startsWith(href + "/")
-            return (
-              <Link key={href} href={href} className={cn(
-                "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all",
-                highlight && !active
-                  ? "bg-primary text-white hover:bg-primary/90"
-                  : active
-                  ? "bg-primary/10 text-primary"
-                  : "text-white/50 hover:bg-white/[0.05] hover:text-white"
-              )}>
-                <Icon className="h-4 w-4" />
-                {label}
-              </Link>
-            )
-          })}
-        </nav>
+        {/* Reservar cita */}
+        <Link
+          href="/book"
+          className={cn(
+            "flex w-full items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium transition-all",
+            pathname.startsWith("/book")
+              ? "bg-primary text-white"
+              : "text-white/50 hover:bg-white hover:text-background"
+          )}
+        >
+          <CalendarPlus className="h-4 w-4 shrink-0" />
+          Reservar cita
+        </Link>
 
-        {/* User area */}
+        {/* Mi Vehículo / Mis Vehículos */}
+        <Link
+          href="/vehicles"
+          className={cn(
+            "flex w-full items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium transition-all",
+            pathname.startsWith("/vehicles")
+              ? "bg-primary text-white"
+              : "text-white/50 hover:bg-white hover:text-background"
+          )}
+        >
+          <Car className="h-4 w-4 shrink-0" />
+          Garaje
+        </Link>
+      </nav>
+
+      {/* User + logout */}
+      <div className="shrink-0 border-t border-white/[0.06] p-3">
         <div className="flex items-center gap-2">
-          <Link href={profileHref}
-            className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 transition-colors hover:border-primary/30 hover:bg-primary/[0.05]">
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">
+          <Link
+            href="/profile"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 transition-colors hover:border-transparent hover:bg-white hover:text-background group"
+          >
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-xs font-bold text-white/50 transition-colors group-hover:bg-black/10 group-hover:text-background">
               {userName.charAt(0).toUpperCase()}
             </div>
-            <span className="text-sm text-white/50">{userName}</span>
+            <span className="truncate text-sm text-white/50 transition-colors group-hover:text-background">{userName}</span>
           </Link>
 
           <form action={logoutAction}>
-            <Button variant="ghost" size="icon-sm" type="submit"
-              className="text-white/30 hover:bg-red-500/10 hover:text-red-400">
+            <button
+              type="submit"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/30 transition-colors hover:bg-white hover:text-background"
+              title="Cerrar sesión"
+            >
               <LogOut className="h-4 w-4" />
-              <span className="sr-only">Cerrar sesión</span>
-            </Button>
+            </button>
           </form>
         </div>
       </div>
-    </header>
+    </aside>
   )
 }

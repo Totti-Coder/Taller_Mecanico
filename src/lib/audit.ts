@@ -24,6 +24,7 @@ export type AuditAction =
   | "ACCOUNT_LOCKED"
   // Vehicles
   | "VEHICLE_CREATE"
+  | "VEHICLE_UPDATE"
   | "VEHICLE_DELETE"
   // Appointments
   | "APPOINTMENT_CREATE"

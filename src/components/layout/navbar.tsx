@@ -4,7 +4,13 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Cog } from "lucide-react"
 
-export function NavBar() {
+export function NavBar({
+  actionLabel = "Iniciar sesión",
+  actionHref  = "/login",
+}: {
+  actionLabel?: string
+  actionHref?:  string
+} = {}) {
   const [progress, setProgress] = useState(0) // 0 → 1 over first 80px
 
   useEffect(() => {
@@ -44,10 +50,10 @@ export function NavBar() {
 
         {/* Actions */}
         <Link
-          href="/login"
+          href={actionHref}
           className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white shadow-[0_0_12px_rgba(220,38,38,0.3)] transition-all hover:bg-primary/90 hover:shadow-[0_0_18px_rgba(220,38,38,0.4)] active:scale-95"
         >
-          Iniciar sesión
+          {actionLabel}
         </Link>
 
       </div>

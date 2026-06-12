@@ -82,6 +82,68 @@ export async function createVehicleAction(
   return { ok: true, data: vehicle, message: "Vehículo añadido correctamente." }
 }
 
+export async function updateVehicleAction(
+  vehicleId: string,
+  formData: FormData
+): Promise<ActionState<Vehicle>> {
+  const user = await requireAuth()
+  const ip   = await getIP()
+
+  if (!/^[a-z0-9]{24,}$/i.test(vehicleId)) {
+    return { ok: false, error: "Identificador de vehículo inválido." }
+  }
+
+  const existing = await prisma.vehicle.findFirst({
+    where: { id: vehicleId, userId: user.id },
+  })
+  if (!existing) {
+    await audit({
+      action: "ACCESS_DENIED", userId: user.id, ipAddress: ip, success: false,
+      detail: { resource: `vehicle:${vehicleId}`, reason: "not_found_or_not_owner" },
+    })
+    return { ok: false, error: "Vehículo no encontrado." }
+  }
+
+  const editSchema = vehicleSchema.omit({ licensePlate: true })
+  const raw = {
+    brand:    formData.get("brand"),
+    model:    formData.get("model"),
+    year:     Number(formData.get("year")),
+    fuelType: formData.get("fuelType"),
+    mileage:  formData.get("mileage") ? Number(formData.get("mileage")) : null,
+  }
+
+  const parsed = editSchema.safeParse(raw)
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: "Revisa los datos del vehículo.",
+      fieldErrors: parsed.error.flatten().fieldErrors as Record<string, string[]>,
+    }
+  }
+
+  const safeBrand = sanitizeShort(parsed.data.brand, 50)
+  const safeModel = sanitizeShort(parsed.data.model, 80)
+
+  const updated = await prisma.vehicle.update({
+    where: { id: vehicleId },
+    data: { ...parsed.data, brand: safeBrand, model: safeModel },
+  })
+
+  await audit({
+    action:    "VEHICLE_UPDATE",
+    userId:    user.id,
+    ipAddress: ip,
+    resource:  `vehicle:${vehicleId}`,
+    success:   true,
+    detail:    { licensePlate: existing.licensePlate },
+  })
+
+  revalidatePath("/vehicles")
+  revalidatePath(`/vehicles/${vehicleId}`)
+  return { ok: true, data: updated, message: "Vehículo actualizado." }
+}
+
 export async function deleteVehicleAction(vehicleId: string): Promise<ActionState> {
   const user = await requireAuth()
   const ip   = await getIP()

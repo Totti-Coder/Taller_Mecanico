@@ -118,6 +118,50 @@ export async function createAppointmentAction(
   redirect("/dashboard?booked=1")
 }
 
+export async function cancelAppointmentAction(
+  formData: FormData
+): Promise<ActionState> {
+  const user = await requireAuth()
+  const ip   = await getIP()
+
+  const appointmentId = formData.get("appointmentId")?.toString()
+  if (!appointmentId) return { ok: false, error: "Datos inválidos." }
+
+  const appointment = await prisma.appointment.findFirst({
+    where: { id: appointmentId, clientId: user.id },
+    select: { id: true, status: true },
+  })
+
+  if (!appointment) {
+    await audit({
+      action: "ACCESS_DENIED", userId: user.id, ipAddress: ip, success: false,
+      detail: { reason: "appointment_not_owned", appointmentId },
+    })
+    return { ok: false, error: "Cita no encontrada." }
+  }
+
+  if (!["PENDING", "CONFIRMED"].includes(appointment.status)) {
+    return { ok: false, error: "Esta cita no se puede cancelar." }
+  }
+
+  await prisma.appointment.update({
+    where: { id: appointmentId },
+    data:  { status: "CANCELLED" },
+  })
+
+  await audit({
+    action:    "APPOINTMENT_CANCEL",
+    userId:    user.id,
+    ipAddress: ip,
+    resource:  `appointment:${appointmentId}`,
+    success:   true,
+    detail:    { cancelledBy: "client" },
+  })
+
+  revalidatePath("/dashboard")
+  return { ok: true, data: undefined, message: "Cita cancelada." }
+}
+
 export async function updateAppointmentStatusAction(
   formData: FormData
 ): Promise<ActionState> {

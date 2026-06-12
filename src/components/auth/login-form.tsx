@@ -5,11 +5,12 @@ import { loginAction } from "@/server/actions/auth.actions"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { AlertCircle, Loader2 } from "lucide-react"
+import { AlertCircle, Loader2, Eye, EyeOff } from "lucide-react"
 
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, undefined)
   const [inputKey, setInputKey] = useState(0)
+  const [showPassword, setShowPassword] = useState(false)
 
   useEffect(() => {
     if (state) setInputKey(k => k + 1)
@@ -44,12 +45,21 @@ export function LoginForm() {
         <Label htmlFor="password" className="text-sm font-medium text-foreground">
           Contraseña
         </Label>
-        <Input
-          id="password" name="password" type="password"
-          autoComplete="current-password" required
-          placeholder="••••••••"
-          className="h-10 bg-surface-2 border-white/10 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:ring-primary/20"
-        />
+        <div className="relative">
+          <Input
+            id="password" name="password" type={showPassword ? "text" : "password"}
+            autoComplete="current-password" required
+            placeholder="••••••••"
+            className="h-10 bg-surface-2 border-white/10 pr-10 text-foreground placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:ring-primary/20"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(s => !s)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 transition-colors hover:text-white/60"
+          >
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </div>
       </div>
 
       <Button

@@ -47,7 +47,7 @@ export function CancelAppointmentButton({ appointmentId }: { appointmentId: stri
   return (
     <button
       onClick={() => setConfirming(true)}
-      className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-red-500/[0.06] py-2.5 text-sm font-medium text-red-400 transition-colors hover:border-red-500/30 hover:bg-red-500/10"
+      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-red-500/[0.06] py-2.5 text-sm font-medium text-red-400 transition-colors hover:border-red-500/30 hover:bg-red-500/10"
     >
       <X className="h-4 w-4" />
       Cancelar cita

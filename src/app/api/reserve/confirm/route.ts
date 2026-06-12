@@ -35,7 +35,7 @@ function errorRedirect(req: NextRequest, code: string): NextResponse {
   )
 }
 
-export async function GET(req: NextRequest): Promise<NextResponse> {
+async function handleConfirmation(req: NextRequest, rawToken: string | null): Promise<NextResponse> {
   const ip = getIP(req)
 
   // ── 1. Rate limiting ──────────────────────────────────────────────────────
@@ -51,7 +51,6 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   }
 
   // ── 2. Extract token ──────────────────────────────────────────────────────
-  const rawToken = req.nextUrl.searchParams.get("t")
   if (!rawToken) return errorRedirect(req, "missing_token")
 
   // ── 3. Verify HMAC signature + expiry ─────────────────────────────────────
@@ -143,4 +142,17 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   return NextResponse.redirect(
     new URL(`/reserve/confirmed?id=${appointmentId}`, req.url)
   )
+}
+
+/** GET — legacy support for direct email links (token in URL, unavoidable) */
+export async function GET(req: NextRequest): Promise<NextResponse> {
+  const rawToken = req.nextUrl.searchParams.get("t")
+  return handleConfirmation(req, rawToken)
+}
+
+/** POST — called from the confirmation page button (token in body, not in logs) */
+export async function POST(req: NextRequest): Promise<NextResponse> {
+  const body     = await req.formData()
+  const rawToken = body.get("t") as string | null
+  return handleConfirmation(req, rawToken)
 }

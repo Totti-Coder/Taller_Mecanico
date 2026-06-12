@@ -67,11 +67,11 @@ export function BookCtaButton() {
               </Link>
             </div>
 
-            <div className="mt-4 border-t border-white/[0.06] pt-4 text-center">
+            <div className="mt-3 border-t border-white/[0.06] pt-3 text-center">
               <Link
                 href="/reserve"
                 onClick={() => setOpen(false)}
-                className="text-xs text-white/30 underline underline-offset-2 transition-colors hover:text-white/50"
+                className="text-xs font-semibold text-white underline underline-offset-4 decoration-white/30 transition-colors hover:decoration-white/70"
               >
                 Continuar sin cuenta
               </Link>

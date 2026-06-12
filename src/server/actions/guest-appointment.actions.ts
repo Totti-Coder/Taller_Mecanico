@@ -9,13 +9,13 @@ import {
   sanitizePlate,
 }                                        from "@/lib/sanitize"
 import { signConfirmationToken }         from "@/lib/token"
+import { sendGuestConfirmationEmail }    from "@/lib/mail"
 import { audit }                         from "@/lib/audit"
 import {
   guestBookingLimit,
   guestBookingEmailLimit,
 }                                        from "@/lib/rate-limit"
 import { headers }                       from "next/headers"
-import { redirect }                      from "next/navigation"
 import type { ActionState }              from "@/types"
 
 // ── Helpers ────────────────────────────────────────────────────────────────
@@ -44,9 +44,9 @@ async function getIP(): Promise<string> {
  *   6. Free-text fields sanitized (strip HTML tags, collapse whitespace).
  */
 export async function createGuestAppointmentAction(
-  _prev: ActionState<{ token: string }> | undefined,
+  _prev: ActionState<{ email: string }> | undefined,
   formData: FormData
-): Promise<ActionState<{ token: string }>> {
+): Promise<ActionState<{ email: string }>> {
   const ip = await getIP()
 
   // ── 1. Rate limiting ────────────────────────────────────────────────────
@@ -101,7 +101,7 @@ export async function createGuestAppointmentAction(
   // ── 3. Verify service exists and is active ──────────────────────────────
   const service = await prisma.service.findUnique({
     where:  { id: parsed.data.serviceId },
-    select: { id: true, isActive: true },
+    select: { id: true, name: true, isActive: true },
   })
   if (!service?.isActive) {
     return { ok: false, error: "El servicio seleccionado no está disponible." }
@@ -201,6 +201,22 @@ export async function createGuestAppointmentAction(
     return { ok: false, error: "Error interno al crear la reserva. Inténtalo de nuevo." }
   }
 
-  // Redirect to confirmation page — token in URL (web-only confirmation link)
-  redirect(`/reserve/confirm?t=${encodeURIComponent(finalToken)}`)
+  // Send confirmation email with the token link
+  const base       = process.env.NEXTAUTH_URL ?? "http://localhost:3000"
+  const confirmUrl = `${base}/reserve/confirm?t=${encodeURIComponent(finalToken)}`
+
+  await sendGuestConfirmationEmail({
+    to:          clean.guestEmail,
+    guestName:   clean.guestName,
+    confirmUrl,
+    serviceName: service.name ?? "",
+    scheduledAt: clean.scheduledAt,
+    plate:       clean.plate,
+  })
+
+  return {
+    ok:      true,
+    data:    { email: clean.guestEmail },
+    message: "Solicitud enviada",
+  }
 }

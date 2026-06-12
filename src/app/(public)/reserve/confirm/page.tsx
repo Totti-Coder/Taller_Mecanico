@@ -90,8 +90,6 @@ export default async function ConfirmPage({
   // Already confirmed — idempotent redirect
   if (appt.status === "CONFIRMED") redirect(`/reserve/confirmed?id=${appt.id}`)
 
-  const confirmUrl = `/api/reserve/confirm?t=${encodeURIComponent(rawToken)}`
-
   return (
     <div className="flex min-h-screen flex-col bg-background">
 
@@ -145,14 +143,17 @@ export default async function ConfirmPage({
           </div>
         </div>
 
-        {/* Confirm button — navigates to the API route (GET, idempotent) */}
-        <Link
-          href={confirmUrl}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-bold text-white transition-colors hover:bg-primary/90 active:scale-[0.99]"
-        >
-          <CheckCircle2 className="h-4 w-4" />
-          Confirmar mi cita
-        </Link>
+        {/* Confirm button — POST so token stays out of server access logs */}
+        <form method="POST" action="/api/reserve/confirm">
+          <input type="hidden" name="t" value={rawToken} />
+          <button
+            type="submit"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-bold text-white transition-colors hover:bg-primary/90 active:scale-[0.99] cursor-pointer"
+          >
+            <CheckCircle2 className="h-4 w-4" />
+            Confirmar mi cita
+          </button>
+        </form>
 
         <p className="mt-4 text-center text-xs text-white/25">
           Si no fuiste tú quien solicitó esta cita, ignora esta página.

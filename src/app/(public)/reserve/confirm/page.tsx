@@ -37,9 +37,9 @@ function ErrorView({ code }: { code: string }) {
   const msg = ERROR_MESSAGES[code] ?? "Enlace inválido."
   return (
     <div className="mx-auto max-w-md px-4 py-20 text-center">
-      <AlertTriangle className="mx-auto mb-4 h-10 w-10 text-red-400" />
-      <h1 className="mb-2 text-lg font-bold text-white">Enlace no válido</h1>
-      <p className="mb-6 text-sm text-white/50">{msg}</p>
+      <AlertTriangle className="mx-auto mb-4 h-10 w-10 text-red-500" />
+      <h1 className="mb-2 text-lg font-bold text-foreground">Enlace no válido</h1>
+      <p className="mb-6 text-sm text-muted-foreground">{msg}</p>
       <Link href="/reserve"
         className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white hover:bg-primary/90">
         Solicitar nueva cita
@@ -94,13 +94,13 @@ export default async function ConfirmPage({
     <div className="flex min-h-screen flex-col bg-background">
 
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-background/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-2xl items-center px-4">
           <Link href="/" className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
               <Wrench className="h-4 w-4 text-primary" />
             </span>
-            <span className="text-sm font-bold tracking-tight text-white">{WORKSHOP.name}</span>
+            <span className="text-sm font-bold tracking-tight text-foreground">{WORKSHOP.name}</span>
           </Link>
         </div>
       </header>
@@ -110,35 +110,35 @@ export default async function ConfirmPage({
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-primary/25 bg-primary/10">
             <CalendarCheck className="h-7 w-7 text-primary" />
           </div>
-          <h1 className="mb-1 text-xl font-black text-white">Confirma tu cita</h1>
-          <p className="text-sm text-white/40">
+          <h1 className="mb-1 text-xl font-black text-foreground">Confirma tu cita</h1>
+          <p className="text-sm text-muted-foreground">
             Revisa los detalles y pulsa el botón para confirmar. El enlace caduca en 10 minutos.
           </p>
         </div>
 
         {/* Appointment summary */}
-        <div className="mb-6 space-y-3 rounded-2xl border border-white/[0.07] bg-card p-5">
+        <div className="mb-6 space-y-3 rounded-2xl border border-border bg-card p-5">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-primary/15 bg-primary/10">
               <Wrench className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <p className="font-bold text-white">{appt.service.name}</p>
-              <p className="text-xs text-white/40">{appt.service.category.name} · {appt.service.price.toFixed(2)} €</p>
+              <p className="font-bold text-foreground">{appt.service.name}</p>
+              <p className="text-xs text-muted-foreground">{appt.service.category.name} · {appt.service.price.toFixed(2)} €</p>
             </div>
           </div>
 
-          <div className="h-px bg-white/[0.06]" />
+          <div className="h-px bg-border" />
 
-          <div className="flex items-center gap-2 text-sm text-white/70">
+          <div className="flex items-center gap-2 text-sm text-foreground/70">
             <Clock className="h-4 w-4 text-primary/60 shrink-0" />
             {format(new Date(appt.scheduledAt), "EEEE d 'de' MMMM 'a las' HH:mm", { locale: es })}
           </div>
 
-          <div className="flex items-center gap-2 text-sm text-white/70">
+          <div className="flex items-center gap-2 text-sm text-foreground/70">
             <Car className="h-4 w-4 text-primary/60 shrink-0" />
-            <span className="font-mono font-semibold text-white">{appt.plate}</span>
-            <span className="text-white/40">·</span>
+            <span className="font-mono font-semibold text-foreground">{appt.plate}</span>
+            <span className="text-muted-foreground/50">·</span>
             <span>{appt.vehicleBrand} {appt.vehicleModel}</span>
           </div>
         </div>
@@ -155,7 +155,7 @@ export default async function ConfirmPage({
           </button>
         </form>
 
-        <p className="mt-4 text-center text-xs text-white/25">
+        <p className="mt-4 text-center text-xs text-muted-foreground/50">
           Si no fuiste tú quien solicitó esta cita, ignora esta página.
         </p>
       </main>

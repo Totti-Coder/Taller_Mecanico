@@ -9,6 +9,8 @@ import { WORKSHOP }            from "@/lib/constants"
 import { LandingNavbar }       from "@/components/layout/landing-navbar"
 import { HeroNavCards }        from "@/components/landing/hero-nav-cards"
 import { Wrench, Cog, Clock } from "lucide-react"
+import { LocationSection } from "@/components/landing/location-section"
+import { LandingFooter } from "@/components/landing/landing-footer"
 
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] })
 
@@ -156,12 +158,11 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── SECCIÓN UBICACIÓN ────────────────────────────────────────────── */}
+      <LocationSection />
+
       {/* ── FOOTER ────────────────────────────────────────────────────────── */}
-      <footer className="border-t border-border bg-background px-4 py-6 text-center">
-        <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {WORKSHOP.name} · Todos los derechos reservados
-        </p>
-      </footer>
+      <LandingFooter />
     </div>
   )
 }

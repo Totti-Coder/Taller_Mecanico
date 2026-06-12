@@ -27,7 +27,7 @@ export function SplashScreen() {
 
       <div style={{
         position: "fixed", inset: 0, zIndex: 9999,
-        background: "#000",
+        background: "#ffffff",
         display: "flex", flexDirection: "column",
         alignItems: "center", justifyContent: "center",
         opacity: fading ? 0 : 1,
@@ -58,7 +58,8 @@ export function SplashScreen() {
             style={{
               position: "relative", zIndex: 1,
               width: 220, height: 220, objectFit: "contain",
-              mixBlendMode: "screen",
+              mixBlendMode: "multiply",
+              filter: "invert(1)",
               animation: "vc-fadein .6s ease-out, vc-breathe 3s ease-in-out .6s infinite",
             }}
           />

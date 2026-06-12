@@ -21,26 +21,26 @@ export default async function ProfilePage() {
   return (
     <div className="mx-auto max-w-lg px-4 py-8">
       <div className="mb-8">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Cuenta</p>
-        <h1 className="text-2xl font-black tracking-tight text-white">Mi perfil</h1>
+        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Cuenta</p>
+        <h1 className="text-2xl font-black tracking-tight text-foreground">Mi perfil</h1>
       </div>
 
-      <section className="mb-4 rounded-2xl border border-white/[0.07] bg-card p-6">
+      <section className="mb-4 rounded-2xl border border-border bg-card p-6">
         <div className="mb-5 flex items-center gap-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
             <User className="h-4 w-4 text-primary" />
           </div>
-          <h2 className="font-semibold text-white">Información personal</h2>
+          <h2 className="font-semibold text-foreground">Información personal</h2>
         </div>
         <ProfileForm user={user} />
       </section>
 
-      <section className="rounded-2xl border border-white/[0.07] bg-card p-6">
+      <section className="rounded-2xl border border-border bg-card p-6">
         <div className="mb-5 flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04]">
-            <Lock className="h-4 w-4 text-white/50" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-muted/40">
+            <Lock className="h-4 w-4 text-muted-foreground" />
           </div>
-          <h2 className="font-semibold text-white">Cambiar contraseña</h2>
+          <h2 className="font-semibold text-foreground">Cambiar contraseña</h2>
         </div>
         <PasswordForm />
       </section>
@@ -48,7 +48,7 @@ export default async function ProfilePage() {
       <form action={logoutAction} className="mt-4">
         <button
           type="submit"
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-red-500/20 bg-red-500/[0.06] py-4 text-sm font-semibold text-red-400 transition-all hover:bg-red-500/10"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-red-500/20 bg-red-500/[0.06] py-4 text-sm font-semibold text-red-600 transition-all hover:bg-red-500/10"
         >
           <LogOut className="h-4 w-4" />
           Cerrar sesión

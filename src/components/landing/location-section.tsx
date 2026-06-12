@@ -1,0 +1,99 @@
+import Link from "next/link"
+import { MapPin, Phone, Navigation } from "lucide-react"
+import { WORKSHOP } from "@/lib/constants"
+
+// OpenStreetMap embed — free, no API key required
+const EMBED_URL =
+  "https://www.openstreetmap.org/export/embed.html?bbox=-5.685%2C43.528%2C-5.655%2C43.545&layer=mapnik&marker=43.5367%2C-5.6726"
+
+export function LocationSection() {
+  return (
+    <section className="border-t border-border bg-muted/30 px-4 py-16">
+      <div className="mx-auto max-w-5xl">
+
+        {/* Header */}
+        <div className="mb-10 text-center">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Ubicación</p>
+          <h2 className="text-2xl font-bold text-foreground">Encuéntranos</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Estamos en el corazón de Gijón, fácil acceso y aparcamiento cercano</p>
+        </div>
+
+        {/* Card */}
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+          <div className="grid md:grid-cols-[1fr_360px]">
+
+            {/* Map */}
+            <div className="relative min-h-[280px] md:min-h-[420px]">
+              <iframe
+                src={EMBED_URL}
+                className="absolute inset-0 h-full w-full border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Ubicación del taller"
+              />
+            </div>
+
+            {/* Info panel */}
+            <div className="flex flex-col justify-between gap-5 border-t border-border p-6 md:border-l md:border-t-0">
+
+              {/* Address */}
+              <div className="flex gap-3">
+                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
+                  <MapPin className="h-4 w-4 text-primary" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">Dirección</p>
+                  <p className="font-semibold text-foreground leading-snug">{WORKSHOP.address.street}</p>
+                  <p className="text-sm text-muted-foreground">{WORKSHOP.address.city}</p>
+                </div>
+              </div>
+
+              <div className="h-px bg-border" />
+
+              {/* Phone */}
+              <div className="flex gap-3">
+                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
+                  <Phone className="h-4 w-4 text-primary" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">Teléfono</p>
+                  <a
+                    href={`tel:${WORKSHOP.phone.replace(/\s/g, "")}`}
+                    className="font-semibold text-foreground transition-colors hover:text-primary"
+                  >
+                    {WORKSHOP.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className="h-px bg-border" />
+
+              {/* CTAs */}
+              <div className="space-y-2">
+                <Link
+                  href={WORKSHOP.address.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-primary/90 hover:shadow-[0_4px_16px_rgba(220,38,38,0.3)] active:scale-[0.99]"
+                >
+                  <Navigation className="h-4 w-4" />
+                  Cómo llegar
+                </Link>
+                <a
+                  href={`tel:${WORKSHOP.phone.replace(/\s/g, "")}`}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-border py-3 text-sm font-semibold text-muted-foreground transition-colors hover:border-primary/30 hover:text-foreground"
+                >
+                  <Phone className="h-4 w-4" />
+                  Llamar ahora
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  )
+}

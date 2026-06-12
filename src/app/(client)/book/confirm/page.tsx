@@ -33,8 +33,8 @@ export default async function BookConfirmPage({
   return (
     <div className="mx-auto max-w-6xl px-6 pt-14 pb-8 md:px-10">
       <div className="mb-6">
-        <h1 className="text-2xl font-black tracking-tight text-white">Reservar cita</h1>
-        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Nueva cita</p>
+        <h1 className="text-2xl font-black tracking-tight text-foreground">Reservar cita</h1>
+        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Nueva cita</p>
       </div>
       <BookingStepper current={3} vehicleId={params.vehicleId} />
 
@@ -42,8 +42,8 @@ export default async function BookConfirmPage({
 
         {/* Left: summary card — sticky */}
         <div className="lg:sticky lg:top-8">
-          <div className="rounded-2xl border border-white/[0.07] bg-card p-6">
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-widest text-white/30">Resumen</p>
+          <div className="rounded-2xl border border-border bg-card p-6">
+            <p className="mb-5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Resumen</p>
 
             {/* Vehicle */}
             <div className="flex items-center gap-3">
@@ -51,12 +51,12 @@ export default async function BookConfirmPage({
                 <Car className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <p className="font-bold text-white">{vehicle.brand} {vehicle.model}</p>
-                <p className="text-xs text-white/40">{vehicle.licensePlate}</p>
+                <p className="font-bold text-foreground">{vehicle.brand} {vehicle.model}</p>
+                <p className="text-xs text-muted-foreground">{vehicle.licensePlate}</p>
               </div>
             </div>
 
-            <div className="my-5 border-t border-white/[0.06]" />
+            <div className="my-5 border-t border-border" />
 
             {/* Service */}
             <div className="flex items-start gap-3">
@@ -64,33 +64,33 @@ export default async function BookConfirmPage({
                 <Wrench className="h-5 w-5 text-primary" />
               </div>
               <div className="flex-1">
-                <p className="font-bold text-white">{service.name}</p>
-                <p className="text-xs text-white/40">{service.category.name}</p>
+                <p className="font-bold text-foreground">{service.name}</p>
+                <p className="text-xs text-muted-foreground">{service.category.name}</p>
               </div>
             </div>
 
-            <div className="my-5 border-t border-white/[0.06]" />
+            <div className="my-5 border-t border-border" />
 
             {/* Price + duration */}
             <div className="space-y-3">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-white/50">Precio</span>
-                <span className="font-bold text-white">{service.price.toFixed(2)} €</span>
+                <span className="text-muted-foreground">Precio</span>
+                <span className="font-bold text-foreground">{service.price.toFixed(2)} €</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="flex items-center gap-1.5 text-white/50">
+                <span className="flex items-center gap-1.5 text-muted-foreground">
                   <Clock className="h-3.5 w-3.5 text-primary/60" />
                   Duración estimada
                 </span>
-                <span className="font-semibold text-white/70">{service.durationMin} min</span>
+                <span className="font-semibold text-foreground/70">{service.durationMin} min</span>
               </div>
             </div>
 
-            <div className="my-5 border-t border-white/[0.06]" />
+            <div className="my-5 border-t border-border" />
 
             {/* Notice */}
-            <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.12] bg-white/[0.07] px-3 py-3 text-sm font-medium text-white/80">
-              <Bell className="h-4 w-4 shrink-0 text-white/60" />
+            <div className="flex items-center gap-2.5 rounded-xl border border-border bg-muted/40 px-3 py-3 text-sm font-medium text-foreground/70">
+              <Bell className="h-4 w-4 shrink-0 text-muted-foreground" />
               <span>Te avisaremos cuando tu vehículo esté listo</span>
             </div>
           </div>

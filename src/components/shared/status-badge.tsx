@@ -2,11 +2,11 @@ import type { AppointmentStatus } from "@/types"
 import { cn } from "@/lib/utils"
 
 const STATUS_CONFIG: Record<AppointmentStatus, { label: string; className: string }> = {
-  PENDING:     { label: "Pendiente",   className: "bg-amber-400/10  text-amber-400  border-amber-400/25"  },
-  CONFIRMED:   { label: "Confirmada",  className: "bg-green-400/10  text-green-400  border-green-400/25"  },
-  IN_PROGRESS: { label: "En proceso",  className: "bg-blue-400/10   text-blue-400   border-blue-400/25"   },
-  COMPLETED:   { label: "Completada",  className: "bg-green-400/10  text-green-400  border-green-400/25"  },
-  CANCELLED:   { label: "Cancelada",   className: "bg-red-500/10    text-red-400    border-red-500/25"    },
+  PENDING:     { label: "Pendiente",   className: "bg-amber-100     text-amber-700  border-amber-300"     },
+  CONFIRMED:   { label: "Confirmada",  className: "bg-green-100     text-green-700  border-green-300"     },
+  IN_PROGRESS: { label: "En proceso",  className: "bg-blue-100      text-blue-700   border-blue-300"      },
+  COMPLETED:   { label: "Completada",  className: "bg-green-100     text-green-700  border-green-300"     },
+  CANCELLED:   { label: "Cancelada",   className: "bg-red-100       text-red-700    border-red-300"       },
 }
 
 export function StatusBadge({ status }: { status: AppointmentStatus }) {

@@ -14,7 +14,7 @@ export function BookedBanner({ shopName }: { shopName: string }) {
   if (!visible) return null
 
   return (
-    <div className="mb-6 flex items-center gap-2 rounded-xl border border-green-500/25 bg-green-500/[0.08] p-3 text-sm font-medium text-green-400">
+    <div className="mb-6 flex items-center gap-2 rounded-xl border border-green-500/30 bg-green-50 p-3 text-sm font-medium text-green-700">
       <CheckCircle2 className="h-4 w-4 shrink-0" />
       ¡Cita reservada! Te esperamos en {shopName}.
     </div>

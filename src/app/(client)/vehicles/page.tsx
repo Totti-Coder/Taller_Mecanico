@@ -14,21 +14,21 @@ export default async function VehiclesPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 pt-14 pb-8 md:px-10">
       <div className="mb-8">
-        <h1 className="text-2xl font-black tracking-tight text-white">Mis vehículos</h1>
-        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Garaje</p>
+        <h1 className="text-2xl font-black tracking-tight text-foreground">Mis vehículos</h1>
+        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Garaje</p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
         {/* Vehicle list */}
         <div className="lg:sticky lg:top-8 lg:max-h-[70vh] lg:overflow-y-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/30">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Registrados ({vehicles.length})
           </p>
           {vehicles.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.08] py-12 text-center">
-              <Car className="mb-3 h-10 w-10 text-white/10" />
-              <p className="font-semibold text-white">Sin vehículos aún</p>
-              <p className="mt-1 text-sm text-white/40">Añade tu primer coche para poder reservar citas</p>
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border py-12 text-center">
+              <Car className="mb-3 h-10 w-10 text-muted-foreground/20" />
+              <p className="font-semibold text-foreground">Sin vehículos aún</p>
+              <p className="mt-1 text-sm text-muted-foreground">Añade tu primer coche para poder reservar citas</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -41,10 +41,10 @@ export default async function VehiclesPage() {
 
         {/* Add vehicle form */}
         <div className="lg:sticky lg:top-8 lg:self-start">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/30">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Añadir vehículo
           </p>
-          <div className="rounded-2xl border border-white/[0.07] bg-card p-5">
+          <div className="rounded-2xl border border-border bg-card p-5">
             <VehicleForm />
           </div>
         </div>

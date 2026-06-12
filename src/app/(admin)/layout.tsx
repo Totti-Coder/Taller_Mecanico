@@ -12,7 +12,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const userName = session.user.name ?? session.user.email ?? "Admin"
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="dark flex min-h-screen bg-background">
       {/* Desktop sidebar */}
       <AdminNavbar userName={userName} />
 

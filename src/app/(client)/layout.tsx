@@ -22,8 +22,8 @@ export default async function ClientLayout({ children }: { children: React.React
       <div className="flex min-w-0 flex-1 flex-col">
 
         {/* Mobile top bar */}
-        <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-white/[0.06] bg-background/95 px-4 backdrop-blur-sm md:hidden">
-          <span className="text-sm font-bold tracking-widest text-white uppercase">
+        <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-sm md:hidden">
+          <span className="text-sm font-bold tracking-widest text-foreground uppercase">
             Vilcon Electromecánica
           </span>
           <ProfileButton />

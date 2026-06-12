@@ -29,10 +29,10 @@ export function HistoryList({ appointments }: { appointments: Appt[] }) {
           return (
             <div key={appt.id} className="relative flex gap-4">
               <div className={`relative z-10 mt-4 flex h-[1.375rem] w-[1.375rem] shrink-0 items-center justify-center rounded-full border ${isDone ? "border-green-500/40 bg-green-500/10" : isCancelled ? "border-border bg-muted/20" : "border-border bg-muted"}`}>
-                <div className={`h-1.5 w-1.5 rounded-full ${isDone ? "bg-green-500" : isCancelled ? "bg-muted-foreground/20" : "bg-muted-foreground/60"}`} />
+                <div className={`h-1.5 w-1.5 rounded-full ${isDone ? "bg-green-500" : isCancelled ? "bg-muted-foreground/40" : "bg-muted-foreground/60"}`} />
               </div>
 
-              <div className={`flex-1 rounded-xl border p-4 transition-colors ${isCancelled ? "border-border/50 bg-muted/10 opacity-50" : "border-border bg-card hover:bg-muted/30"}`}>
+              <div className={`flex-1 rounded-xl border p-4 transition-colors ${isCancelled ? "border-border bg-muted/20" : "border-border bg-card hover:bg-muted/30"}`}>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p className={`font-semibold ${isCancelled ? "text-muted-foreground" : "text-foreground"}`}>

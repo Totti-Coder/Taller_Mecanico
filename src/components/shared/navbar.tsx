@@ -11,7 +11,7 @@ export function Navbar({ userName, vehicleCount = 1 }: { userName: string; role?
   const pathname = usePathname()
 
   return (
-    <aside className="hidden md:flex w-52 shrink-0 flex-col h-screen sticky top-0 border-r border-border bg-background">
+    <aside className="hidden md:flex w-52 shrink-0 flex-col h-screen sticky top-0 border-r border-border bg-muted">
 
       {/* Brand */}
       <div className="flex h-14 shrink-0 items-center border-b border-border px-4">

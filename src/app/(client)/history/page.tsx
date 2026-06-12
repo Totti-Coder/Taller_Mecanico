@@ -49,15 +49,15 @@ export default async function HistoryPage({
       <div className="mb-6 flex items-center gap-3">
         <Link
           href="/dashboard"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white/60 transition-colors hover:bg-white/10"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-white/30">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
             Mis citas
           </p>
-          <h1 className="truncate text-xl font-black tracking-tight text-white">
+          <h1 className="truncate text-xl font-black tracking-tight text-foreground">
             Historial completo
           </h1>
         </div>
@@ -72,10 +72,10 @@ export default async function HistoryPage({
         ].map((s) => (
           <div
             key={s.label}
-            className="rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5 text-center"
+            className="rounded-xl border border-border bg-muted/40 px-3 py-2.5 text-center"
           >
-            <p className="text-lg font-black text-white">{s.count}</p>
-            <p className="text-[11px] text-white/35">{s.label}</p>
+            <p className="text-lg font-black text-foreground">{s.count}</p>
+            <p className="text-[11px] text-muted-foreground">{s.label}</p>
           </div>
         ))}
       </div>
@@ -90,10 +90,10 @@ export default async function HistoryPage({
       {/* List */}
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/[0.06] bg-white/[0.03]">
-            <CalendarX className="h-6 w-6 text-white/20" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-muted/40">
+            <CalendarX className="h-6 w-6 text-muted-foreground/40" />
           </div>
-          <p className="text-sm text-white/35">
+          <p className="text-sm text-muted-foreground">
             No hay citas en esta categoría.
           </p>
         </div>

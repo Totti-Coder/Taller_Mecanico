@@ -69,11 +69,8 @@ async function WidgetContent() {
   const urgent = weekFree > 0 && weekFree <= 5
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-muted/40 p-5">
-      <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/10 blur-[40px]" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.04] via-transparent to-transparent" />
-
-      <div className="relative z-10">
+    <div className="p-5">
+      <div>
         <div className="mb-4 flex items-center gap-2.5">
           <span className="relative flex h-2.5 w-2.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-50" />
@@ -129,7 +126,7 @@ async function WidgetContent() {
 
 function WidgetSkeleton() {
   return (
-    <div className="rounded-2xl border border-border bg-muted/30 p-4">
+    <div className="p-4">
       <div className="mb-3.5 h-2.5 w-40 animate-pulse rounded-full bg-muted" />
       <div className="space-y-1.5">
         {[0, 1, 2].map(i => (

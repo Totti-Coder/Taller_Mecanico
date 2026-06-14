@@ -18,11 +18,7 @@ export default function LoginPage() {
       <div className="relative flex w-full max-w-4xl overflow-hidden rounded-3xl border border-border shadow-xl">
 
         {/* ── LEFT: Brand panel (desktop only) ────────────────────────────── */}
-        <aside className="relative hidden lg:flex lg:w-[46%] flex-col overflow-hidden bg-gradient-to-br from-primary/[0.07] to-primary/[0.03] p-10">
-
-          <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-primary/10 blur-[70px]" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/[0.06] to-transparent" />
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+        <aside className="relative hidden lg:flex lg:w-[46%] flex-col overflow-hidden bg-background p-10">
 
           <div className="relative z-10">
             <h2 className="mb-6 text-[1.75rem] font-black leading-tight tracking-tight text-foreground">
@@ -32,6 +28,9 @@ export default function LoginPage() {
           </div>
 
         </aside>
+
+        {/* Divider */}
+        <div className="hidden lg:block w-px self-stretch" style={{ background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.10) 20%, rgba(0,0,0,0.10) 80%, transparent)" }} />
 
         {/* ── RIGHT: Form panel ────────────────────────────────────────────── */}
         <main className="flex flex-1 flex-col justify-center bg-background px-6 py-8 sm:px-8 lg:px-10 lg:py-10">

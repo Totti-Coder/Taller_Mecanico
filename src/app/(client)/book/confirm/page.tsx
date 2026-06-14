@@ -31,10 +31,10 @@ export default async function BookConfirmPage({
   const bookedSlots = await getBookedSlotsRange(new Date(), addDays(new Date(), 30))
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-14 pb-8 md:px-10">
-      <div className="mb-6">
+    <div className="mx-auto max-w-6xl px-6 pt-6 pb-8 md:px-10">
+      <div className="mb-2">
         <h1 className="text-2xl font-black tracking-tight text-foreground">Reservar cita</h1>
-        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Nueva cita</p>
+        <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Con tu cuenta</p>
       </div>
       <BookingStepper current={3} vehicleId={params.vehicleId} />
 
@@ -91,7 +91,7 @@ export default async function BookConfirmPage({
             {/* Notice */}
             <div className="flex items-center gap-2.5 rounded-xl border border-border bg-muted/40 px-3 py-3 text-sm font-medium text-foreground/70">
               <Bell className="h-4 w-4 shrink-0 text-muted-foreground" />
-              <span>Te avisaremos cuando tu vehículo esté listo</span>
+              <span>Recibirás un email para confirmar tu cita</span>
             </div>
           </div>
         </div>

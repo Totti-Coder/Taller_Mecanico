@@ -3,14 +3,14 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { logoutAction } from "@/server/actions/auth.actions"
-import { LayoutDashboard, CalendarDays, Users, Wrench, LogOut } from "lucide-react"
+import { LayoutDashboard, CalendarDays, Users, Wrench, LogOut, Cog } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 type NavLink = { href: string; label: string; icon: typeof LayoutDashboard }
 
 const ADMIN_LINKS: NavLink[] = [
   { href: "/admin",              label: "Panel",     icon: LayoutDashboard },
-  { href: "/admin/appointments", label: "Citas",     icon: CalendarDays    },
+  { href: "/admin/appointments", label: "Mis citas", icon: CalendarDays    },
   { href: "/admin/clients",      label: "Clientes",  icon: Users           },
   { href: "/admin/services",     label: "Servicios", icon: Wrench          },
 ]
@@ -23,9 +23,10 @@ export function AdminNavbar({ userName }: { userName: string }) {
 
       {/* Brand */}
       <div className="flex h-14 shrink-0 items-center border-b border-border px-4">
-        <span className="text-sm font-bold tracking-tight text-foreground">
-          Vilcon Electromecánica
-        </span>
+        <Link href="/" className="flex items-center gap-2 no-underline">
+          <Cog className="h-5 w-5 text-primary" />
+          <span className="text-[18px] font-bold tracking-[-0.3px] text-foreground">Vilcon.</span>
+        </Link>
       </div>
 
       {/* Nav links */}

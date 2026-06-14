@@ -3,6 +3,8 @@ import { redirect } from "next/navigation"
 import { AdminNavbar } from "@/components/admin/admin-navbar"
 import { AdminBottomNav } from "@/components/admin/admin-bottom-nav"
 import { AdminProfileButton } from "@/components/admin/admin-profile-button"
+import { Cog } from "lucide-react"
+import Link from "next/link"
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
@@ -12,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const userName = session.user.name ?? session.user.email ?? "Admin"
 
   return (
-    <div className="dark flex min-h-screen bg-background">
+    <div className="flex min-h-screen bg-background">
       {/* Desktop sidebar */}
       <AdminNavbar userName={userName} />
 
@@ -20,10 +22,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="flex min-w-0 flex-1 flex-col">
 
         {/* Mobile top bar */}
-        <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-white/[0.06] bg-background/95 px-4 backdrop-blur-sm md:hidden">
-          <span className="text-sm font-bold tracking-widest text-white uppercase">
-            Vilcon — Admin
-          </span>
+        <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-sm md:hidden">
+          <Link href="/" className="flex items-center gap-2 no-underline">
+            <Cog className="h-5 w-5 text-primary" />
+            <span className="text-[18px] font-bold tracking-[-0.3px] text-foreground">Vilcon.</span>
+          </Link>
           <AdminProfileButton />
         </header>
 

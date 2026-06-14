@@ -44,50 +44,96 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-/* ── Light theme (kept for future toggle) ───────────────────────────────── */
+/* ── Light theme — hex fallbacks first, oklch overrides when supported ─────── */
 :root {
-  --background:           oklch(0.985 0 0);
-  --foreground:           oklch(0.145 0 0);
-  --card:                 oklch(1 0 0);
-  --card-foreground:      oklch(0.145 0 0);
-  --popover:              oklch(1 0 0);
-  --popover-foreground:   oklch(0.145 0 0);
-  --primary:              oklch(0.52 0.24 27);   /* #e31e24 rojo */
-  --primary-foreground:   oklch(0.985 0 0);
-  --secondary:            oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted:                oklch(0.97 0 0);
-  --muted-foreground:     oklch(0.556 0 0);
-  --accent:               oklch(0.97 0 0);
-  --accent-foreground:    oklch(0.205 0 0);
-  --destructive:          oklch(0.577 0.245 27.325);
-  --border:               oklch(0.922 0 0);
-  --input:                oklch(0.922 0 0);
-  --ring:                 oklch(0.708 0 0);
+  --background:           #fafafa;
+  --foreground:           #111111;
+  --card:                 #ffffff;
+  --card-foreground:      #111111;
+  --popover:              #ffffff;
+  --popover-foreground:   #111111;
+  --primary:              #e31e24;
+  --primary-foreground:   #fafafa;
+  --secondary:            #f7f7f7;
+  --secondary-foreground: #222222;
+  --muted:                #f7f7f7;
+  --muted-foreground:     #666666;
+  --accent:               #f7f7f7;
+  --accent-foreground:    #222222;
+  --destructive:          #dc2626;
+  --border:               #e5e5e5;
+  --input:                #e5e5e5;
+  --ring:                 #aaaaaa;
   --radius:               0.75rem;
 }
 
-/* ── Dark theme — app default (carbón + rojo) ────────────────────────────── */
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --background:           oklch(0.985 0 0);
+    --foreground:           oklch(0.145 0 0);
+    --card:                 oklch(1 0 0);
+    --card-foreground:      oklch(0.145 0 0);
+    --popover:              oklch(1 0 0);
+    --popover-foreground:   oklch(0.145 0 0);
+    --primary:              oklch(0.52 0.24 27);
+    --primary-foreground:   oklch(0.985 0 0);
+    --secondary:            oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted:                oklch(0.97 0 0);
+    --muted-foreground:     oklch(0.556 0 0);
+    --accent:               oklch(0.97 0 0);
+    --accent-foreground:    oklch(0.205 0 0);
+    --destructive:          oklch(0.577 0.245 27.325);
+    --border:               oklch(0.922 0 0);
+    --input:                oklch(0.922 0 0);
+    --ring:                 oklch(0.708 0 0);
+  }
+}
+
+/* ── Dark theme — hex fallbacks first, oklch overrides when supported ─────── */
 .dark {
-  --background:           oklch(0.08 0 0);             /* #111111 carbón       */
-  --foreground:           oklch(0.97 0 0);             /* blanco puro          */
-  --card:                 oklch(0.12 0 0);             /* #1a1a1a tarjeta      */
-  --card-foreground:      oklch(0.97 0 0);
-  --popover:              oklch(0.12 0 0);
-  --popover-foreground:   oklch(0.97 0 0);
-  --primary:              oklch(0.52 0.24 27);         /* #e31e24 rojo         */
-  --primary-foreground:   oklch(0.97 0 0);
-  --secondary:            oklch(0.16 0 0);             /* #232323              */
-  --secondary-foreground: oklch(0.85 0 0);
-  --muted:                oklch(0.16 0 0);
-  --muted-foreground:     oklch(0.52 0 0);             /* gris industrial      */
-  --accent:               oklch(0.52 0.24 27 / 0.12); /* rojo ghost bg        */
-  --accent-foreground:    oklch(0.52 0.24 27);
-  --destructive:          oklch(0.704 0.191 22.216);
-  --border:               oklch(1 0 0 / 0.08);
-  --input:                oklch(1 0 0 / 0.08);
-  --ring:                 oklch(0.52 0.24 27);
+  --background:           #111111;
+  --foreground:           #f7f7f7;
+  --card:                 #1a1a1a;
+  --card-foreground:      #f7f7f7;
+  --popover:              #1a1a1a;
+  --popover-foreground:   #f7f7f7;
+  --primary:              #e31e24;
+  --primary-foreground:   #f7f7f7;
+  --secondary:            #232323;
+  --secondary-foreground: #d9d9d9;
+  --muted:                #232323;
+  --muted-foreground:     #777777;
+  --accent:               rgba(227,30,36,0.12);
+  --accent-foreground:    #e31e24;
+  --destructive:          #f87171;
+  --border:               rgba(255,255,255,0.08);
+  --input:                rgba(255,255,255,0.08);
+  --ring:                 #e31e24;
   --radius:               0.75rem;
+}
+
+@supports (color: oklch(0 0 0)) {
+  .dark {
+    --background:           oklch(0.08 0 0);
+    --foreground:           oklch(0.97 0 0);
+    --card:                 oklch(0.12 0 0);
+    --card-foreground:      oklch(0.97 0 0);
+    --popover:              oklch(0.12 0 0);
+    --popover-foreground:   oklch(0.97 0 0);
+    --primary:              oklch(0.52 0.24 27);
+    --primary-foreground:   oklch(0.97 0 0);
+    --secondary:            oklch(0.16 0 0);
+    --secondary-foreground: oklch(0.85 0 0);
+    --muted:                oklch(0.16 0 0);
+    --muted-foreground:     oklch(0.52 0 0);
+    --accent:               oklch(0.52 0.24 27 / 0.12);
+    --accent-foreground:    oklch(0.52 0.24 27);
+    --destructive:          oklch(0.704 0.191 22.216);
+    --border:               oklch(1 0 0 / 0.08);
+    --input:                oklch(1 0 0 / 0.08);
+    --ring:                 oklch(0.52 0.24 27);
+  }
 }
 
 @keyframes floatSlow {

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma"
-import { startOfDay, endOfDay } from "date-fns"
+import { startOfDay, endOfDay, startOfMonth, startOfWeek, subMonths, subWeeks, format } from "date-fns"
+import { es } from "date-fns/locale"
 import type { AppointmentStatus } from "@/types"
 
 const appointmentInclude = {
@@ -175,6 +176,57 @@ export async function getAdminStats() {
     completedCount:     allCompletedWithPrice.length,
     todayAppointments:  todayCount,
   }
+}
+
+/** Monthly revenue for last N months (completed appointments) */
+export async function getMonthlyRevenue(months = 6) {
+  const start = startOfMonth(subMonths(new Date(), months - 1))
+  const appointments = await prisma.appointment.findMany({
+    where:   { status: "COMPLETED", scheduledAt: { gte: start } },
+    select:  { scheduledAt: true, service: { select: { price: true } } },
+    orderBy: { scheduledAt: "asc" },
+  })
+  const map = new Map<string, number>()
+  for (const a of appointments) {
+    const key = format(new Date(a.scheduledAt), "yyyy-MM")
+    map.set(key, (map.get(key) ?? 0) + a.service.price)
+  }
+  return Array.from({ length: months }, (_, i) => {
+    const d   = subMonths(new Date(), months - 1 - i)
+    const key = format(d, "yyyy-MM")
+    return { month: format(d, "MMM", { locale: es }), revenue: Math.round((map.get(key) ?? 0) * 100) / 100 }
+  })
+}
+
+/** Weekly appointment counts for last N weeks */
+export async function getWeeklyAppointments(weeks = 8) {
+  const start = startOfWeek(subWeeks(new Date(), weeks - 1), { weekStartsOn: 1 })
+  const appointments = await prisma.appointment.findMany({
+    where:   { scheduledAt: { gte: start }, status: { not: "CANCELLED" } },
+    select:  { scheduledAt: true },
+    orderBy: { scheduledAt: "asc" },
+  })
+  const map = new Map<string, number>()
+  for (const a of appointments) {
+    const wStart = startOfWeek(new Date(a.scheduledAt), { weekStartsOn: 1 })
+    const key    = format(wStart, "yyyy-MM-dd")
+    map.set(key, (map.get(key) ?? 0) + 1)
+  }
+  return Array.from({ length: weeks }, (_, i) => {
+    const d   = startOfWeek(subWeeks(new Date(), weeks - 1 - i), { weekStartsOn: 1 })
+    const key = format(d, "yyyy-MM-dd")
+    return { week: format(d, "d MMM", { locale: es }), count: map.get(key) ?? 0 }
+  })
+}
+
+/** Top N services by appointment count */
+export async function getTopServices(limit = 6) {
+  const services = await prisma.service.findMany({
+    include: { _count: { select: { appointments: true } }, category: { select: { name: true } } },
+    orderBy: { appointments: { _count: "desc" } },
+    take: limit,
+  })
+  return services.map(s => ({ name: s.name, count: s._count.appointments, category: s.category.name }))
 }
 
 /** All service categories with all services (including inactive) */

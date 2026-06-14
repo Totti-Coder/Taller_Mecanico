@@ -10,8 +10,8 @@ export default async function AdminVehiclesPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 md:py-10">
       <div className="mb-8">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/30">Historial</p>
-        <h1 className="text-2xl font-black tracking-tight text-white">Vehículos</h1>
+        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Historial</p>
+        <h1 className="text-2xl font-black tracking-tight text-foreground">Vehículos</h1>
       </div>
 
       <VehicleSearchList vehicles={vehicles} />

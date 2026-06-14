@@ -56,10 +56,10 @@ export function HistoryFilters() {
           <button
             key={f.value}
             onClick={() => setStatus(f.value)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
               current === f.value
                 ? "bg-primary text-primary-foreground"
-                : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
+                : "border border-border bg-card text-foreground hover:border-primary/30 hover:text-primary"
             }`}
           >
             {f.label}

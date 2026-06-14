@@ -78,13 +78,6 @@ export default async function HomePage() {
                 <Wrench style={{ width: "38px", height: "38px", color: "#e31e24", filter: "drop-shadow(0 2px 8px rgba(220,38,38,0.35))" }} />
               </div>
 
-              {/* Cog — abajo derecha */}
-              <div style={{
-                position: "absolute", bottom: "-14px", right: "16px",
-                animation: "floatSlow 4.5s ease-in-out 1s infinite",
-              }}>
-                <Cog style={{ width: "28px", height: "28px", color: "#786EF1", filter: "drop-shadow(0 2px 6px rgba(120,110,241,0.35))" }} />
-              </div>
 
               <h1 style={{
                 fontSize: "clamp(34px, 5vw, 52px)",

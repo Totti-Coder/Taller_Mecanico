@@ -39,11 +39,12 @@ export default async function BookVehiclePage() {
   if (vehicles.length === 0) redirect("/vehicles")
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-14 pb-8 md:px-10">
-      <div className="mb-6">
+    <div className="mx-auto max-w-6xl px-6 pt-6 pb-8 md:px-10">
+      <div className="mb-2">
         <h1 className="text-2xl font-black tracking-tight text-foreground">Reservar cita</h1>
-        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Nueva cita</p>
+        <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Con tu cuenta</p>
       </div>
+
       <BookingStepper current={1} />
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-20 lg:items-start">
@@ -68,48 +69,48 @@ export default async function BookVehiclePage() {
               ].map(({ day, hours }) => (
                 <div key={day} className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">{day}</span>
-                  <span className={hours === "Cerrado" ? "text-sm text-muted-foreground/50" : "text-base font-bold text-foreground"}>{hours}</span>
+                  <span className={hours === "Cerrado" ? "text-base font-bold text-foreground" : "text-base font-bold text-foreground"}>{hours}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Right: vehicle selection */}
+        {/* Right: vehicle selection card */}
         <div>
-          <div className="mb-6">
+          <div className="rounded-2xl border border-border bg-card p-5">
             <h2 className="mb-1 text-xl font-bold text-foreground">¿Con qué vehículo vienes?</h2>
-            <p className="text-sm text-muted-foreground">Selecciona el coche para el que quieres reservar la cita.</p>
-          </div>
+            <p className="mb-5 text-sm text-muted-foreground">Selecciona el coche para el que quieres reservar la cita.</p>
 
-          <div className="space-y-2">
-            {vehicles.map((v) => (
-              <Link key={v.id} href={`/book/services?vehicleId=${v.id}`}
-                className="group flex items-center justify-between rounded-2xl border border-border bg-card p-4 transition-all hover:border-primary/30 hover:bg-primary/[0.04] active:scale-[0.99]"
+            <div className="space-y-2">
+              {vehicles.map((v) => (
+                <Link key={v.id} href={`/book/services?vehicleId=${v.id}`}
+                  className="group flex items-center justify-between rounded-2xl border border-border bg-card p-4 transition-all hover:border-primary hover:bg-primary active:scale-[0.99]"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 transition-colors group-hover:border-white/30 group-hover:bg-white/20">
+                      <Car className="h-5 w-5 text-primary transition-colors group-hover:text-white" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground transition-colors group-hover:text-white">
+                        {v.brand} {v.model} <span className="text-muted-foreground/60 group-hover:text-white/70">({v.year})</span>
+                      </p>
+                      <p className="text-sm text-muted-foreground transition-colors group-hover:text-white/70">{v.licensePlate} · {FUEL_LABELS[v.fuelType]}</p>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-muted-foreground/30 transition-colors group-hover:text-white" />
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-4">
+              <Link href="/vehicles"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-border py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border hover:text-foreground"
               >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-                    <Car className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground">
-                      {v.brand} {v.model} <span className="text-muted-foreground/60">({v.year})</span>
-                    </p>
-                    <p className="text-sm text-muted-foreground">{v.licensePlate} · {FUEL_LABELS[v.fuelType]}</p>
-                  </div>
-                </div>
-                <ArrowRight className="h-4 w-4 text-muted-foreground/30 transition-colors group-hover:text-primary" />
+                <Plus className="h-4 w-4" />
+                Añadir nuevo vehículo
               </Link>
-            ))}
-          </div>
-
-          <div className="mt-4">
-            <Link href="/vehicles"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-border py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border hover:text-foreground"
-            >
-              <Plus className="h-4 w-4" />
-              Añadir nuevo vehículo
-            </Link>
+            </div>
           </div>
         </div>
       </div>

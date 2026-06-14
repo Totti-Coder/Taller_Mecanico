@@ -64,7 +64,7 @@ export default async function ReservePage() {
 
       <NavBar />
 
-      <main className="mx-auto w-full max-w-6xl px-6 pt-14 pb-8 md:px-10">
+      <main className="mx-auto w-full max-w-6xl px-6 pt-6 pb-8 md:px-10">
         <div className="mb-6">
           <h1 className="text-2xl font-black tracking-tight text-foreground">Reservar cita</h1>
           <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Sin registro</p>

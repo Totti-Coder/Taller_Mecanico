@@ -8,7 +8,7 @@ import { logoutAction } from "@/server/actions/auth.actions"
 
 const ITEMS = [
   { href: "/admin",              label: "Panel",     icon: LayoutDashboard },
-  { href: "/admin/appointments", label: "Citas",     icon: CalendarDays    },
+  { href: "/admin/appointments", label: "Mis citas", icon: CalendarDays    },
   { href: "/admin/clients",      label: "Clientes",  icon: Users           },
   { href: "/admin/services",     label: "Servicios", icon: Wrench          },
 ]

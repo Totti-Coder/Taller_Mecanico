@@ -41,12 +41,12 @@ export function VehicleForm({ onSuccess }: { onSuccess?: () => void }) {
 
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">Marca</Label>
+          <Label className="text-xs font-semibold uppercase tracking-wide text-foreground">Marca</Label>
           <Input id="brand" name="brand" required placeholder="Seat" className={inputCls} />
           {fieldError("brand") && <p className="text-xs text-red-600">{fieldError("brand")}</p>}
         </div>
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">Modelo</Label>
+          <Label className="text-xs font-semibold uppercase tracking-wide text-foreground">Modelo</Label>
           <Input id="model" name="model" required placeholder="Ibiza" className={inputCls} />
           {fieldError("model") && <p className="text-xs text-red-600">{fieldError("model")}</p>}
         </div>
@@ -54,13 +54,13 @@ export function VehicleForm({ onSuccess }: { onSuccess?: () => void }) {
 
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">Año</Label>
+          <Label className="text-xs font-semibold uppercase tracking-wide text-foreground">Año</Label>
           <Input id="year" name="year" type="number" required placeholder="2019"
             min="1980" max={new Date().getFullYear() + 1} className={inputCls} />
           {fieldError("year") && <p className="text-xs text-red-600">{fieldError("year")}</p>}
         </div>
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">Matrícula</Label>
+          <Label className="text-xs font-semibold uppercase tracking-wide text-foreground">Matrícula</Label>
           <Input id="licensePlate" name="licensePlate" required placeholder="1234ABC"
             className={`${inputCls} uppercase`} />
           {fieldError("licensePlate") && <p className="text-xs text-red-600">{fieldError("licensePlate")}</p>}
@@ -69,7 +69,7 @@ export function VehicleForm({ onSuccess }: { onSuccess?: () => void }) {
 
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">Combustible</Label>
+          <Label className="text-xs font-semibold uppercase tracking-wide text-foreground">Combustible</Label>
           <Select name="fuelType" value={fuelType} onValueChange={handleFuelChange}>
             <SelectTrigger className="h-10 w-full border-border bg-muted/40 text-foreground focus-visible:border-primary/40 focus-visible:ring-primary/10">
               <SelectValue>{FUEL_TYPES.find(f => f.value === fuelType)?.label}</SelectValue>
@@ -82,7 +82,7 @@ export function VehicleForm({ onSuccess }: { onSuccess?: () => void }) {
           </Select>
         </div>
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">
+          <Label className="text-xs font-semibold uppercase tracking-wide text-foreground">
             Km <span className="normal-case text-muted-foreground/40">(opcional)</span>
           </Label>
           <Input id="mileage" name="mileage" type="number" placeholder="45000" min="0" className={inputCls} />

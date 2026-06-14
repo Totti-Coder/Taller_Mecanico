@@ -4,6 +4,8 @@ import { Navbar } from "@/components/shared/navbar"
 import { BottomNav } from "@/components/shared/bottom-nav"
 import { ProfileButton } from "@/components/shared/profile-button"
 import { prisma } from "@/lib/prisma"
+import { Cog } from "lucide-react"
+import Link from "next/link"
 
 export default async function ClientLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
@@ -23,9 +25,10 @@ export default async function ClientLayout({ children }: { children: React.React
 
         {/* Mobile top bar */}
         <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-sm md:hidden">
-          <span className="text-sm font-bold tracking-widest text-foreground uppercase">
-            Vilcon Electromecánica
-          </span>
+          <Link href="/" className="flex items-center gap-2 no-underline">
+            <Cog className="h-5 w-5 text-primary" />
+            <span className="text-[18px] font-bold tracking-[-0.3px] text-foreground">Vilcon.</span>
+          </Link>
           <ProfileButton />
         </header>
 

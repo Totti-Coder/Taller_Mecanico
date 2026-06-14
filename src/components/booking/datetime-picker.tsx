@@ -13,6 +13,7 @@ type Props = {
   bookedSlots: string[]
   onSelect: (datetime: string) => void
   selected: string | null
+  onDayChange?: (day: Date | null) => void
 }
 
 function getDays(from: Date, count: number): Date[] {
@@ -25,11 +26,17 @@ function getDays(from: Date, count: number): Date[] {
   return days
 }
 
-export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
+export function DatetimePicker({ bookedSlots, onSelect, selected, onDayChange }: Props) {
   const today                     = startOfDay(new Date())
   const [weekStart, setWeekStart] = useState(addDays(today, 1))
-  const [activeDay, setActiveDay] = useState<Date | null>(null)
+  const [activeDay, setActiveDay] = useState<Date | null>(
+    selected ? startOfDay(new Date(selected)) : null
+  )
   const days                      = getDays(weekStart, 5)
+
+  const displayActiveDay = selected
+    ? startOfDay(new Date(selected))
+    : activeDay
 
   const toISO = (date: Date, time: string) => {
     const [h, m] = time.split(":").map(Number)
@@ -43,7 +50,10 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
 
   function handleWeekChange(delta: number) {
     setWeekStart(addDays(weekStart, delta))
-    setActiveDay(null)
+    const preserved = selected ? startOfDay(new Date(selected)) : activeDay
+    setActiveDay(preserved)
+    onSelect("")
+    onDayChange?.(preserved)
   }
 
   return (
@@ -73,17 +83,17 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
       {/* Paso 1 — Elige el día */}
       <div className="mb-4 grid grid-cols-5 gap-2">
         {days.map((day) => {
-          const isActive = activeDay ? isSameDay(day, activeDay) : false
+          const isActive = displayActiveDay ? isSameDay(day, displayActiveDay) : false
           return (
             <button
               key={day.toISOString()}
               type="button"
-              onClick={() => setActiveDay(day)}
+              onClick={() => { setActiveDay(day); onSelect(""); onDayChange?.(day) }}
               className={cn(
-                "flex flex-col items-center rounded-xl border py-3 transition-all",
+                "group flex flex-col items-center rounded-xl border py-3 transition-all",
                 isActive
-                  ? "border-primary bg-primary/10 text-primary"
-                  : "border-border bg-muted/30 text-muted-foreground hover:border-primary/30 hover:text-foreground"
+                  ? "border-primary bg-primary text-white"
+                  : "border-border bg-card text-foreground/80 hover:border-primary hover:bg-primary hover:text-white"
               )}
             >
               <span className="text-[9px] font-semibold uppercase tracking-widest">
@@ -92,7 +102,7 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
               <span className="text-lg font-black leading-tight">
                 {format(day, "d")}
               </span>
-              <span className="text-[9px] opacity-50">
+              <span className="text-[9px] opacity-70 group-hover:opacity-80">
                 {format(day, "MMM", { locale: es })}
               </span>
             </button>
@@ -101,20 +111,20 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
       </div>
 
       {/* Paso 2 — Elige la hora */}
-      {activeDay ? (
+      {displayActiveDay ? (
         <div className="space-y-4">
           {[
             { label: "Mañana",  hours: MORNING_HOURS   },
             { label: "Tarde",   hours: AFTERNOON_HOURS },
           ].map(({ label, hours }) => (
             <div key={label}>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 {label}
               </p>
               <div className="grid grid-cols-4 gap-2">
                 {hours.map((time) => {
-                  const iso    = toISO(activeDay, time)
-                  const booked = isBooked(activeDay, time)
+                  const iso    = toISO(displayActiveDay, time)
+                  const booked = isBooked(displayActiveDay, time)
                   const sel    = selected === iso
                   return (
                     <button
@@ -125,8 +135,8 @@ export function DatetimePicker({ bookedSlots, onSelect, selected }: Props) {
                       className={cn(
                         "rounded-xl py-3 text-sm font-semibold transition-all",
                         booked && "cursor-not-allowed bg-muted/30 text-muted-foreground/30",
-                        !booked && sel  && "bg-primary text-primary-foreground",
-                        !booked && !sel && "border border-border bg-muted/30 text-muted-foreground hover:border-primary/30 hover:bg-primary/[0.07] hover:text-foreground"
+                        !booked && sel  && "bg-primary text-white border-transparent",
+                        !booked && !sel && "border border-border bg-card text-foreground/80 hover:border-primary hover:bg-primary hover:text-white"
                       )}
                     >
                       {time}

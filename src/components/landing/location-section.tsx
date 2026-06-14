@@ -15,12 +15,11 @@ export function LocationSection() {
         <div className="mb-10 text-center">
           <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Ubicación</p>
           <h2 className="text-2xl font-bold text-foreground">Encuéntranos</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Estamos en el corazón de Gijón, fácil acceso y aparcamiento cercano</p>
         </div>
 
         {/* Card */}
         <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-          <div className="grid md:grid-cols-[1fr_360px]">
+          <div className="grid md:grid-cols-[1fr_340px]">
 
             {/* Map */}
             <div className="relative min-h-[280px] md:min-h-[420px]">
@@ -32,6 +31,8 @@ export function LocationSection() {
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Ubicación del taller"
               />
+              {/* fade-right into info panel */}
+              <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-r from-transparent to-card md:block" />
             </div>
 
             {/* Info panel */}

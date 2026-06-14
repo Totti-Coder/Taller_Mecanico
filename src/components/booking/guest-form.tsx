@@ -20,6 +20,7 @@ import { format }        from "date-fns"
 import { es }            from "date-fns/locale"
 import type { ServiceCategory, ActionState } from "@/types"
 import type { LucideIcon }      from "lucide-react"
+import { PromptInput, PromptInputTextarea } from "@/components/ui/prompt-input"
 
 // ── Workshop status ────────────────────────────────────────────────────────
 
@@ -93,6 +94,16 @@ function step1Valid(d: GuestData) {
     d.vehicleModel.trim() !== ""
   )
 }
+
+function step1Errors(d: GuestData) {
+  return {
+    guestName:    d.guestName.trim().length < 2    ? "Nombre obligatorio (mín. 2 caracteres)" : null,
+    guestEmail:   !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.guestEmail) ? "Email inválido" : null,
+    plate:        d.plate.trim().length < 4         ? "Matrícula obligatoria" : null,
+    vehicleBrand: d.vehicleBrand.trim() === ""      ? "Marca obligatoria" : null,
+    vehicleModel: d.vehicleModel.trim() === ""      ? "Modelo obligatorio" : null,
+  }
+}
 function step3Valid(d: GuestData) { return d.scheduledAt !== "" }
 
 function FieldError({ msg }: { msg?: string[] }) {
@@ -113,6 +124,8 @@ export function GuestForm({ categories, bookedSlots }: Props) {
   const [step, setStep]                = useState<1 | 2 | 3>(1)
   const [data, setData]                = useState<GuestData>(EMPTY)
   const [selectedCategoryId, setCatId] = useState<string | null>(null)
+  const [showErrors, setShowErrors]    = useState(false)
+  const [selectedDay, setSelectedDay]  = useState<Date | null>(null)
   const [state, formAction, isPending] = useActionState<
     ActionState<{ email: string }> | undefined,
     FormData
@@ -131,25 +144,26 @@ export function GuestForm({ categories, bookedSlots }: Props) {
   const selectedService = categories.flatMap(c => c.services).find(s => s.id === data.serviceId)
   const selectedCat     = categories.find(c => c.id === selectedCategoryId)
   const ws              = getWorkshopStatus()
+  const v1Err           = step1Errors(data)
 
   const successEmail = state?.ok ? (state.data as { email: string }).email : null
 
   return (
     <div>
-      {/* ── Success modal — intentionally dark ────────────────────────── */}
+      {/* ── Success modal ─────────────────────────────────────────────── */}
       {successEmail && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 px-4 pb-6 backdrop-blur-sm sm:items-center sm:pb-0">
-          <div className="w-full max-w-sm rounded-2xl border border-white/[0.08] bg-[#0f0f0f] p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 px-4 pb-6 backdrop-blur-sm sm:items-center sm:pb-0">
+          <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-xl">
 
             <div className="mb-5 flex flex-col items-center text-center">
               <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-primary/25 bg-primary/10">
                 <MailCheck className="h-8 w-8 text-primary" />
               </div>
-              <h2 className="mb-1 text-lg font-black text-white">¡Solicitud enviada!</h2>
-              <p className="text-sm text-white/50">
+              <h2 className="mb-1 text-lg font-black text-foreground">¡Solicitud enviada!</h2>
+              <p className="text-sm text-muted-foreground">
                 Te hemos enviado un email de confirmación a
               </p>
-              <p className="mt-1 text-sm font-bold text-white break-all">{successEmail}</p>
+              <p className="mt-1 text-sm font-bold text-foreground break-all">{successEmail}</p>
             </div>
 
             <div className="mb-5 space-y-2">
@@ -158,11 +172,11 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                 { icon: "⏱️", label: "El enlace caduca en",   value: "10 minutos"        },
                 { icon: "📁", label: "Revisa también",        value: "Spam / No deseado" },
               ].map(({ icon, label, value }) => (
-                <div key={label} className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-4 py-3">
+                <div key={label} className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 px-4 py-3">
                   <span className="text-lg leading-none">{icon}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-white/40">{label}</p>
-                    <p className="text-sm font-semibold text-white">{value}</p>
+                    <p className="text-xs text-muted-foreground">{label}</p>
+                    <p className="text-sm font-semibold text-foreground">{value}</p>
                   </div>
                 </div>
               ))}
@@ -178,16 +192,17 @@ export function GuestForm({ categories, bookedSlots }: Props) {
         </div>
       )}
 
-      <BookingStepper current={step} onStepClick={goToStep} />
 
       {/* ── STEP 1: Contact + Vehicle ──────────────────────────────────── */}
       {step === 1 && (
+        <>
+          <BookingStepper current={step} onStepClick={goToStep} />
         <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-20 lg:items-start">
 
           {/* Sidebar */}
           <div className="lg:sticky lg:top-8">
             <div className="rounded-2xl border border-border bg-card p-4">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 Estado del taller
               </p>
               <div className="flex items-center gap-2.5">
@@ -198,9 +213,9 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                   {ws.line1}
                 </p>
               </div>
-              <p className="mt-1 text-sm text-muted-foreground/50">{ws.line2}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{ws.line2}</p>
               <div className="mt-4 border-t border-border pt-4 space-y-2">
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">Horario</p>
+                <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-foreground">Horario</p>
                 {[
                   { day: "Lunes – Viernes", hours: "9:00 – 18:00" },
                   { day: "Sábado",           hours: "9:00 – 14:00" },
@@ -208,9 +223,7 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                 ].map(({ day, hours }) => (
                   <div key={day} className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">{day}</span>
-                    <span className={cn(
-                      hours === "Cerrado" ? "text-sm text-muted-foreground/40" : "text-base font-bold text-foreground"
-                    )}>
+                    <span className="text-base font-bold text-foreground">
                       {hours}
                     </span>
                   </div>
@@ -221,18 +234,19 @@ export function GuestForm({ categories, bookedSlots }: Props) {
 
           {/* Form */}
           <div>
-            <h2 className="mb-1 text-xl font-bold text-foreground">Tus datos</h2>
-            <p className="mb-6 text-sm text-muted-foreground">
-              Introduce tu información de contacto y los datos del vehículo.
-            </p>
-
-            <div className="space-y-5">
+            <div className="rounded-2xl border border-border bg-card p-5 space-y-5">
+              <div>
+                <h2 className="text-xl font-bold text-foreground">Tus datos</h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Introduce tu información de contacto y los datos del vehículo.
+                </p>
+              </div>
               {/* Contact section */}
               <div>
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">Contacto</p>
+                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Contacto</p>
                 <div className="space-y-3">
                   <div>
-                    <Label htmlFor="guestName" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                    <Label htmlFor="guestName" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-foreground/80">
                       <User className="h-3.5 w-3.5" /> Nombre completo <span className="text-red-500">*</span>
                     </Label>
                     <Input
@@ -241,13 +255,13 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                       onChange={e => field("guestName", e.target.value)}
                       placeholder="Juan García"
                       maxLength={100}
-                      className={INPUT_CLS}
+                      className={cn(INPUT_CLS, showErrors && v1Err.guestName && "border-red-400 focus-visible:border-red-400")}
                     />
-                    <FieldError msg={fieldErrors.guestName} />
+                    {showErrors && v1Err.guestName && <p className="mt-1 text-xs text-red-500">{v1Err.guestName}</p>}
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label htmlFor="guestEmail" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                      <Label htmlFor="guestEmail" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-foreground/80">
                         <Mail className="h-3.5 w-3.5" /> Email <span className="text-red-500">*</span>
                       </Label>
                       <Input
@@ -257,12 +271,12 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                         onChange={e => field("guestEmail", e.target.value)}
                         placeholder="juan@email.com"
                         maxLength={254}
-                        className={INPUT_CLS}
+                        className={cn(INPUT_CLS, showErrors && v1Err.guestEmail && "border-red-400 focus-visible:border-red-400")}
                       />
-                      <FieldError msg={fieldErrors.guestEmail} />
+                      {showErrors && v1Err.guestEmail && <p className="mt-1 text-xs text-red-500">{v1Err.guestEmail}</p>}
                     </div>
                     <div>
-                      <Label htmlFor="guestPhone" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                      <Label htmlFor="guestPhone" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-foreground/80">
                         <Phone className="h-3.5 w-3.5" /> Teléfono{" "}
                         <span className="font-normal normal-case text-muted-foreground/40">(opcional)</span>
                       </Label>
@@ -282,11 +296,11 @@ export function GuestForm({ categories, bookedSlots }: Props) {
 
               {/* Vehicle section */}
               <div>
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">Vehículo</p>
+                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Vehículo</p>
                 <div className="space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label htmlFor="plate" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                      <Label htmlFor="plate" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-foreground/80">
                         <Hash className="h-3.5 w-3.5" /> Matrícula <span className="text-red-500">*</span>
                       </Label>
                       <Input
@@ -295,12 +309,12 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                         onChange={e => field("plate", e.target.value.toUpperCase())}
                         placeholder="1234ABC"
                         maxLength={10}
-                        className={`${INPUT_CLS} font-mono`}
+                        className={cn(INPUT_CLS, "font-mono", showErrors && v1Err.plate && "border-red-400 focus-visible:border-red-400")}
                       />
-                      <FieldError msg={fieldErrors.plate} />
+                      {showErrors && v1Err.plate && <p className="mt-1 text-xs text-red-500">{v1Err.plate}</p>}
                     </div>
                     <div>
-                      <Label htmlFor="vehicleYear" className="mb-1.5 text-xs font-semibold text-muted-foreground">
+                      <Label htmlFor="vehicleYear" className="mb-1.5 text-xs font-semibold text-foreground/80">
                         Año{" "}
                         <span className="font-normal normal-case text-muted-foreground/40">(opcional)</span>
                       </Label>
@@ -318,7 +332,7 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <Label htmlFor="vehicleBrand" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                      <Label htmlFor="vehicleBrand" className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-foreground/80">
                         <Car className="h-3.5 w-3.5" /> Marca <span className="text-red-500">*</span>
                       </Label>
                       <Input
@@ -327,12 +341,12 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                         onChange={e => field("vehicleBrand", e.target.value)}
                         placeholder="Seat"
                         maxLength={60}
-                        className={INPUT_CLS}
+                        className={cn(INPUT_CLS, showErrors && v1Err.vehicleBrand && "border-red-400 focus-visible:border-red-400")}
                       />
-                      <FieldError msg={fieldErrors.vehicleBrand} />
+                      {showErrors && v1Err.vehicleBrand && <p className="mt-1 text-xs text-red-500">{v1Err.vehicleBrand}</p>}
                     </div>
                     <div>
-                      <Label htmlFor="vehicleModel" className="mb-1.5 text-xs font-semibold text-muted-foreground">
+                      <Label htmlFor="vehicleModel" className="mb-1.5 text-xs font-semibold text-foreground/80">
                         Modelo <span className="text-red-500">*</span>
                       </Label>
                       <Input
@@ -341,30 +355,35 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                         onChange={e => field("vehicleModel", e.target.value)}
                         placeholder="León"
                         maxLength={60}
-                        className={INPUT_CLS}
+                        className={cn(INPUT_CLS, showErrors && v1Err.vehicleModel && "border-red-400 focus-visible:border-red-400")}
                       />
-                      <FieldError msg={fieldErrors.vehicleModel} />
+                      {showErrors && v1Err.vehicleModel && <p className="mt-1 text-xs text-red-500">{v1Err.vehicleModel}</p>}
                     </div>
                   </div>
                 </div>
               </div>
 
-              <button
-                type="button"
-                disabled={!step1Valid(data)}
-                onClick={() => setStep(2)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-bold uppercase tracking-widest text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Continuar <ChevronRight className="h-4 w-4" />
-              </button>
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (step1Valid(data)) { setShowErrors(false); setStep(2) }
+                else setShowErrors(true)
+              }}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-bold uppercase tracking-widest text-primary-foreground transition-colors duration-200 hover:bg-primary/90 active:scale-[0.99]"
+            >
+              Continuar <ChevronRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
+        </>
       )}
 
       {/* ── STEP 2: Service selection ──────────────────────────────────── */}
       {step === 2 && (
         <div className="mt-6">
+          <BookingStepper current={step} onStepClick={goToStep} />
           {!selectedCategoryId ? (
             /* Category grid */
             <>
@@ -378,12 +397,12 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                     key={cat.id}
                     type="button"
                     onClick={() => setCatId(cat.id)}
-                    className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card px-4 py-7 text-center transition-all hover:border-primary/30 hover:bg-primary/[0.05] active:scale-95"
+                    className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card px-4 py-7 text-center transition-all hover:border-primary hover:bg-primary active:scale-95"
                   >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/15 bg-primary/10 transition-colors group-hover:bg-primary/20">
-                      <CategoryIcon name={cat.icon} className="h-7 w-7 text-primary" />
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/15 bg-primary/10 transition-colors group-hover:bg-white/20">
+                      <CategoryIcon name={cat.icon} className="h-7 w-7 text-primary group-hover:text-white transition-colors" />
                     </div>
-                    <span className="text-sm font-semibold text-foreground/80 transition-colors group-hover:text-foreground">
+                    <span className="text-sm font-semibold text-foreground/80 transition-colors group-hover:text-white">
                       {cat.name}
                     </span>
                   </button>
@@ -416,21 +435,21 @@ export function GuestForm({ categories, bookedSlots }: Props) {
                     key={svc.id}
                     type="button"
                     onClick={() => { field("serviceId", svc.id); setStep(3) }}
-                    className="group flex w-full items-center justify-between rounded-2xl border border-border bg-card p-4 text-left transition-all hover:border-primary/30 hover:bg-primary/[0.04] active:scale-[0.99]"
+                    className="group flex w-full items-center justify-between rounded-2xl border border-border bg-card p-4 text-left transition-all hover:border-primary hover:bg-primary active:scale-[0.99]"
                   >
                     <div className="flex-1 pr-4">
-                      <p className="font-semibold text-foreground transition-colors group-hover:text-primary">
+                      <p className="font-semibold text-foreground transition-colors group-hover:text-white">
                         {svc.name}
                       </p>
-                      <p className="mt-0.5 text-sm leading-snug text-muted-foreground">{svc.description}</p>
-                      <span className="mt-2 flex items-center gap-1 text-xs text-muted-foreground/50">
+                      <p className="mt-0.5 text-sm leading-snug text-muted-foreground group-hover:text-white/80 transition-colors">{svc.description}</p>
+                      <span className="mt-2 flex items-center gap-1 text-xs text-muted-foreground/50 group-hover:text-white/60 transition-colors">
                         <Clock className="h-3 w-3" />
                         {svc.durationMin} min
                       </span>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <span className="font-bold text-foreground">{svc.price.toFixed(2)} €</span>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground/30 transition-colors group-hover:text-primary" />
+                      <span className="font-bold text-foreground group-hover:text-white transition-colors">{svc.price.toFixed(2)} €</span>
+                      <ChevronRight className="h-4 w-4 text-muted-foreground/30 transition-colors group-hover:text-white" />
                     </div>
                   </button>
                 ))}
@@ -442,7 +461,9 @@ export function GuestForm({ categories, bookedSlots }: Props) {
 
       {/* ── STEP 3: Datetime + confirm ─────────────────────────────────── */}
       {step === 3 && (
-        <form action={formAction} className="mt-6">
+        <>
+          <BookingStepper current={step} onStepClick={goToStep} />
+          <form action={formAction} className="mt-6">
           {/* Hidden fields */}
           <input type="hidden" name="guestName"    value={data.guestName} />
           <input type="hidden" name="guestEmail"   value={data.guestEmail} />
@@ -459,7 +480,7 @@ export function GuestForm({ categories, bookedSlots }: Props) {
             {/* Summary card */}
             <div className="lg:sticky lg:top-8">
               <div className="rounded-2xl border border-border bg-card p-6">
-                <p className="mb-5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">Resumen</p>
+                <p className="mb-5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Resumen</p>
 
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
@@ -515,66 +536,78 @@ export function GuestForm({ categories, bookedSlots }: Props) {
 
             {/* Date picker + notes + submit */}
             <div>
-              <h2 className="mb-1 text-xl font-bold text-foreground">Elige fecha y hora</h2>
-              <p className="mb-6 text-sm text-muted-foreground">Selecciona un hueco disponible para tu cita.</p>
+              <div className="rounded-2xl border border-border bg-card p-5 space-y-5">
+                <div>
+                  <h2 className="text-xl font-bold text-foreground">Elige fecha y hora</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">Selecciona un hueco disponible para tu cita.</p>
+                </div>
 
-              <div className="mb-6 rounded-xl border border-border bg-card p-4">
                 <DatetimePicker
                   bookedSlots={bookedSlots}
                   selected={data.scheduledAt}
                   onSelect={iso => field("scheduledAt", iso)}
+                  onDayChange={day => { setSelectedDay(day); if (!day) field("scheduledAt", "") }}
                 />
-              </div>
 
-              <div className="space-y-4">
-                {data.scheduledAt && (
-                  <div className="flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/[0.07] p-3 text-sm text-foreground/80">
+                {(data.scheduledAt || selectedDay) && (
+                  <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-3 text-sm text-foreground/80">
                     <CalendarCheck className="h-4 w-4 shrink-0 text-primary" />
                     <strong>
-                      {format(new Date(data.scheduledAt), "EEEE d 'de' MMMM 'a las' HH:mm", { locale: es })}
+                      {data.scheduledAt
+                        ? format(new Date(data.scheduledAt), "EEEE d 'de' MMMM 'a las' HH:mm", { locale: es })
+                        : format(selectedDay!, "EEEE d 'de' MMMM", { locale: es })}
                     </strong>
                   </div>
                 )}
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="clientNotes" className="text-xl font-bold text-foreground">
-                    Notas adicionales{" "}
-                    <span className="text-sm font-normal text-muted-foreground">(opcional)</span>
-                  </Label>
-                  <Textarea
-                    id="clientNotes"
-                    name="clientNotes"
-                    value={data.clientNotes}
-                    onChange={e => field("clientNotes", e.target.value)}
-                    placeholder="Describe cualquier detalle relevante sobre el problema o el vehículo..."
-                    rows={3}
-                    maxLength={500}
-                    className="border-border bg-muted/40 text-foreground placeholder:text-muted-foreground/30 focus-visible:border-primary/40 focus-visible:ring-primary/10"
-                  />
-                </div>
-
-                {state && !state.ok && (
-                  <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600">
-                    <AlertCircle className="h-4 w-4 shrink-0" />
-                    {state.error}
+                  <div className="flex items-baseline justify-between">
+                    <Label htmlFor="clientNotes" className="text-xl font-bold text-foreground">
+                      Notas adicionales{" "}
+                      <span className="text-sm font-normal text-muted-foreground">(opcional)</span>
+                    </Label>
+                    <span className="text-xs text-muted-foreground/60">{data.clientNotes.length}/500</span>
                   </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={isPending || !step3Valid(data)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-bold uppercase tracking-widest text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  {isPending ? (
-                    <><Loader2 className="h-4 w-4 animate-spin" /> Reservando...</>
-                  ) : (
-                    "Solicitar cita"
-                  )}
-                </button>
+                  <PromptInput
+                    value={data.clientNotes}
+                    onValueChange={v => field("clientNotes", v)}
+                    maxHeight={200}
+                    className="w-full border-border bg-background"
+                  >
+                    <PromptInputTextarea
+                      id="clientNotes"
+                      name="clientNotes"
+                      placeholder="Describe cualquier detalle relevante sobre el problema o el vehículo..."
+                      maxLength={500}
+                      className="text-foreground placeholder:text-muted-foreground/50 text-sm"
+                    />
+                  </PromptInput>
+                  <input type="hidden" name="clientNotes" value={data.clientNotes} />
+                </div>
               </div>
+
+              {state && !state.ok && (
+                <div className="mt-3 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  {state.error}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={isPending || !step3Valid(data)}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-bold uppercase tracking-widest text-primary-foreground transition-colors duration-200 hover:bg-primary/90 active:scale-[0.99] disabled:cursor-not-allowed"
+              >
+                {isPending ? (
+                  <><Loader2 className="h-4 w-4 animate-spin" /> Reservando...</>
+                ) : (
+                  "Solicitar cita"
+                )}
+              </button>
             </div>
           </div>
         </form>
+        </>
       )}
     </div>
   )

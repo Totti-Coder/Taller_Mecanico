@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { logoutAction } from "@/server/actions/auth.actions"
-import { History, Car, CalendarPlus, LogOut } from "lucide-react"
+import { History, Car, CalendarPlus, LogOut, Cog } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 
@@ -15,9 +15,10 @@ export function Navbar({ userName, vehicleCount = 1 }: { userName: string; role?
 
       {/* Brand */}
       <div className="flex h-14 shrink-0 items-center border-b border-border px-4">
-        <span className="text-sm font-bold tracking-tight text-foreground">
-          Vilcon Electromecánica
-        </span>
+        <Link href="/" className="flex items-center gap-2 no-underline">
+          <Cog className="h-5 w-5 text-primary" />
+          <span className="text-[18px] font-bold tracking-[-0.3px] text-foreground">Vilcon.</span>
+        </Link>
       </div>
 
       {/* Nav links */}

@@ -17,7 +17,7 @@ export function BookingStepper({ current, vehicleId, onStepClick }: Props) {
   ]
 
   return (
-    <nav aria-label="Pasos de reserva" className="mb-7">
+    <nav aria-label="Pasos de reserva">
       <ol className="flex items-center justify-center">
         {STEPS.map((step, i) => {
           const done   = current > step.n
@@ -64,14 +64,14 @@ export function BookingStepper({ current, vehicleId, onStepClick }: Props) {
                 {doneCircle}
                 <span className={cn(
                   "mt-1.5 text-[10px] font-semibold uppercase tracking-wide",
-                  active ? "text-primary" : done ? "text-primary/50" : "text-muted-foreground/40"
+                  done ? "invisible" : active ? "text-primary" : "text-muted-foreground/40"
                 )}>
-                  {doneLabel}
+                  {step.label}
                 </span>
               </div>
               {i < STEPS.length - 1 && (
                 <div className={cn(
-                  "mx-3 mb-5 h-px w-14 transition-colors sm:w-20",
+                  "mx-3 mb-5 h-px w-14 self-start mt-4 transition-colors sm:w-20",
                   current > step.n ? "bg-primary/50" : "bg-border"
                 )} />
               )}

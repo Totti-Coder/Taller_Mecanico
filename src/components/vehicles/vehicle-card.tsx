@@ -54,7 +54,7 @@ export function VehicleCard({ vehicle }: { vehicle: VehicleWithCount }) {
   }
 
   return (
-    <div ref={cardRef} className="rounded-2xl border border-border bg-card transition-colors hover:border-primary/20">
+    <div ref={cardRef} className="rounded-2xl border border-border bg-card">
       {/* Header — always visible */}
       <div className="flex items-start justify-between p-4 pb-0">
         <Link href={`/vehicles/${vehicle.id}`} className="flex flex-1 items-center gap-2.5">
@@ -145,16 +145,16 @@ export function VehicleCard({ vehicle }: { vehicle: VehicleWithCount }) {
 
           {/* Plate — read-only */}
           <div className="mb-3 rounded-lg border border-border bg-muted/30 px-3 py-2.5 text-xs">
-            <div className="mb-1 flex items-center justify-between">
+            <div className="mb-1 flex items-center gap-2">
               <span className="font-semibold uppercase tracking-wider text-muted-foreground/60">Matrícula:</span>
-              <span className="font-mono font-bold text-muted-foreground">{vehicle.licensePlate}</span>
+              <span className="font-mono font-bold text-foreground">{vehicle.licensePlate}</span>
             </div>
             <p className="text-muted-foreground/50">
               Para cambiar la matrícula{" "}
               <button
                 type="button"
                 onClick={() => { setEditing(false); setConfirming(true) }}
-                className="text-red-500/70 underline underline-offset-2 transition-colors hover:text-red-500"
+                className="font-semibold text-red-500 underline underline-offset-2 transition-colors hover:text-red-600"
               >
                 elimina este vehículo
               </button>
@@ -207,7 +207,7 @@ export function VehicleCard({ vehicle }: { vehicle: VehicleWithCount }) {
           ) : (
             <button
               onClick={() => setConfirming(true)}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-border py-1.5 text-xs font-semibold text-muted-foreground/60 transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-500"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Eliminar vehículo

@@ -46,7 +46,35 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         // Comparar contraseña
         const valid = await bcrypt.compare(password, user.password)
-        if (!valid) return null
+
+        if (!valid) {
+          // Per-account throttling (defence-in-depth on top of IP rate-limit):
+          // count failures and temporarily lock the account after a threshold.
+          // Mitigates distributed brute-force that rotates source IPs.
+          const LOCK_THRESHOLD = 10
+          const LOCK_MINUTES   = 15
+          const failed = (user.failedLogins ?? 0) + 1
+
+          await prisma.user.update({
+            where: { id: user.id },
+            data:
+              failed >= LOCK_THRESHOLD
+                ? {
+                    failedLogins: failed,
+                    lockedUntil:  new Date(Date.now() + LOCK_MINUTES * 60 * 1000),
+                  }
+                : { failedLogins: failed },
+          })
+          return null
+        }
+
+        // Successful login → reset the failure counter and any temporary lock.
+        if (user.failedLogins && user.failedLogins > 0) {
+          await prisma.user.update({
+            where: { id: user.id },
+            data:  { failedLogins: 0, lockedUntil: null },
+          })
+        }
 
         return {
           id:    user.id,

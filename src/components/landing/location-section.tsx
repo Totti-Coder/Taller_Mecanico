@@ -2,9 +2,9 @@ import Link from "next/link"
 import { MapPin, Phone, Navigation } from "lucide-react"
 import { WORKSHOP } from "@/lib/constants"
 
-// OpenStreetMap embed — free, no API key required
+// Google Maps embed — muestra el pin real del negocio. Sin API key (endpoint legacy output=embed).
 const EMBED_URL =
-  "https://www.openstreetmap.org/export/embed.html?bbox=-5.685%2C43.528%2C-5.655%2C43.545&layer=mapnik&marker=43.5367%2C-5.6726"
+  `https://maps.google.com/maps?q=${encodeURIComponent(WORKSHOP.address.mapsQuery)}&z=16&output=embed`
 
 export function LocationSection() {
   return (

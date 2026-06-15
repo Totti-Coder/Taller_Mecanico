@@ -6,11 +6,11 @@ export const WORKSHOP = {
   shortName: "Vilcon",
   tagline:   "Tu taller de confianza",
   address: {
-    street:   "Calle, Luis Adaro Ruíz Falcó",
-    city:     "33203 Gijón, Asturias",
-    full:     "Calle, Luis Adaro Ruíz Falcó, 33203 Gijón, Asturias",
-    mapsQuery: "Calle+Luis+Adaro+Ruiz+Falco+33203+Gijon+Asturias",
-    mapsUrl:  "https://www.google.com/maps?q=43.5367,-5.6726",
+    street:   "Nave 5, Gijón-Oeste",
+    city:     "33211 Gijón, Asturias",
+    full:     "VILCON ELECTROMECÁNICA SL, nave 5, Gijón-Oeste, 33211 Gijón, Asturias",
+    mapsQuery: "VILCON ELECTROMECÁNICA SL, nave 5, Gijon-Oeste, 33211 Gijón, Asturias",
+    mapsUrl:  "https://maps.app.goo.gl/eNy6bR4TxNUGYvD56",
   },
   phone: "985 36 00 64",
   schedule: {

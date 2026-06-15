@@ -4,6 +4,7 @@
  */
 
 import { Resend } from "resend"
+import { escapeHtml } from "@/lib/sanitize"
 
 const FROM = "Vilcon Electromecánica <no-reply@vilcon.es>"
 
@@ -53,7 +54,12 @@ type GuestConfirmEmailData = {
 }
 
 export async function sendGuestConfirmationEmail(data: GuestConfirmEmailData) {
-  const { to, guestName, confirmUrl, serviceName, scheduledAt, plate } = data
+  const { to, confirmUrl, scheduledAt } = data
+  // Escape all user/DB-controlled values before interpolating into email HTML
+  // to prevent HTML/content injection in the message body.
+  const guestName   = escapeHtml(data.guestName)
+  const serviceName = escapeHtml(data.serviceName)
+  const plate       = escapeHtml(data.plate)
 
   const dateStr = scheduledAt.toLocaleDateString("es-ES", {
     weekday: "long", day: "numeric", month: "long", year: "numeric",

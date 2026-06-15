@@ -2,9 +2,11 @@ import Link from "next/link"
 import { MapPin, Phone, Navigation } from "lucide-react"
 import { WORKSHOP } from "@/lib/constants"
 
-// Google Maps embed — muestra el pin real del negocio. Sin API key (endpoint legacy output=embed).
+// OpenStreetMap embed — gratis, sin API key y frameable (Google bloquea output=embed).
+// Coords exactas del pin de Google de VILCON ELECTROMECÁNICA (43.5258142, -5.7155616).
+// El botón "Cómo llegar" abre el pin exacto en Google Maps.
 const EMBED_URL =
-  `https://maps.google.com/maps?q=${encodeURIComponent(WORKSHOP.address.mapsQuery)}&z=16&output=embed`
+  "https://www.openstreetmap.org/export/embed.html?bbox=-5.7275%2C43.5198%2C-5.7035%2C43.5318&layer=mapnik&marker=43.5258142%2C-5.7155616"
 
 export function LocationSection() {
   return (

@@ -12,7 +12,7 @@ export const WORKSHOP = {
     mapsQuery: "VILCON ELECTROMECÁNICA SL, nave 5, Gijon-Oeste, 33211 Gijón, Asturias",
     mapsUrl:  "https://maps.app.goo.gl/eNy6bR4TxNUGYvD56",
   },
-  phone: "985 36 00 64",
+  phone: "642 04 06 60",
   schedule: {
     weekdays: "L–V: 9:00 – 18:00",
     saturday: "Sáb: 9:00 – 14:00",

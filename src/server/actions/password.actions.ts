@@ -22,40 +22,54 @@ export async function forgotPasswordAction(
 ): Promise<ForgotState> {
   const email = (formData.get("email") as string ?? "").trim().toLowerCase()
 
-  if (!email) return { ok: false, error: "Introduce tu email." }
+  // Basic shape check only — never reveal whether the account exists.
+  if (!email || !email.includes("@")) {
+    return { ok: false, error: "Introduce un email válido." }
+  }
+
+  // SECURITY: dev convenience must NEVER trigger in production, regardless of
+  // whether RESEND_API_KEY is configured. Previously an OR on the API key
+  // leaked the reset URL in the HTTP response when deployed without a mailer.
+  const isDev = process.env.NODE_ENV !== "production"
+
+  // Generic response shown for BOTH existing and non-existing accounts.
+  // This prevents user-enumeration (OWASP A07).
+  const GENERIC_MESSAGE =
+    "Si existe una cuenta con ese email, te enviaremos un enlace para restablecer la contraseña. Revisa tu bandeja de entrada y la carpeta de spam."
 
   const user = await prisma.user.findUnique({
     where:  { email },
-    select: { id: true, role: true },
+    select: { id: true },
   })
 
-  if (!user) {
-    return { ok: false, error: "No encontramos ninguna cuenta con ese email." }
+  // Only generate a token + send the email when the account actually exists.
+  if (user) {
+    const token     = crypto.randomBytes(32).toString("hex")
+    const tokenHash = sha256(token)
+    const expiry    = new Date(Date.now() + TOKEN_TTL_MS)
+
+    await prisma.user.update({
+      where: { id: user.id },
+      data:  { resetToken: tokenHash, resetTokenExpiry: expiry },
+    })
+
+    const base     = process.env.NEXTAUTH_URL ?? "http://localhost:3000"
+    const resetUrl = `${base}/reset-password?token=${token}`
+
+    await sendPasswordResetEmail(email, resetUrl)
+
+    // In development ONLY, surface the link in the response for testing.
+    if (isDev) {
+      return {
+        ok:      true,
+        data:    { resetUrl },
+        message: "Modo desarrollo: no se envió email real. Usa el enlace de abajo para continuar.",
+      }
+    }
   }
 
-  const token     = crypto.randomBytes(32).toString("hex")
-  const tokenHash = sha256(token)
-  const expiry    = new Date(Date.now() + TOKEN_TTL_MS)
-
-  await prisma.user.update({
-    where: { id: user.id },
-    data:  { resetToken: tokenHash, resetTokenExpiry: expiry },
-  })
-
-  const base     = process.env.NEXTAUTH_URL ?? "http://localhost:3000"
-  const resetUrl = `${base}/reset-password?token=${token}`
-
-  const isDev = process.env.NODE_ENV !== "production" || !process.env.RESEND_API_KEY
-  await sendPasswordResetEmail(email, resetUrl)
-
-  return {
-    ok:      true,
-    // In dev pass the URL back so the form can show it on screen
-    data:    isDev ? { resetUrl } : undefined,
-    message: isDev
-      ? "Modo desarrollo: no se envió email real. Usa el enlace de abajo para continuar."
-      : "Enlace enviado. Revisa tu bandeja de entrada y también la carpeta de spam.",
-  }
+  // Always the same response — no signal about account existence.
+  return { ok: true, data: undefined, message: GENERIC_MESSAGE }
 }
 
 /** Step 2 — set the new password using the token from the email */

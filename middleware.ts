@@ -40,6 +40,7 @@ export default auth(function middleware(req) {
   // ── Rate limiting on auth endpoints ────────────────────────────────────
   const isLoginPath    = path === "/login"
   const isRegisterPath = path === "/register"
+  const isForgotPath   = path === "/forgot-password"
   const isApiAuth      = path.startsWith("/api/auth")
 
   if (req.method === "POST" && (isLoginPath || isApiAuth)) {
@@ -70,6 +71,25 @@ export default auth(function middleware(req) {
       const retryAfterSec = Math.ceil((result.retryAfterMs ?? 3600_000) / 1000)
       return new NextResponse(
         JSON.stringify({ error: "Demasiados registros desde esta IP. Inténtalo más tarde." }),
+        {
+          status:  429,
+          headers: {
+            "Content-Type": "application/json",
+            "Retry-After":  String(retryAfterSec),
+          },
+        }
+      )
+    }
+  }
+
+  // Password-reset requests: 3 per hour per IP. Prevents email bombing and
+  // amplifying user-enumeration attempts against the forgot-password flow.
+  if (req.method === "POST" && isForgotPath) {
+    const result = checkRateLimit(`forgot:${ip}`, 3, 60 * 60 * 1000)
+    if (!result.allowed) {
+      const retryAfterSec = Math.ceil((result.retryAfterMs ?? 3600_000) / 1000)
+      return new NextResponse(
+        JSON.stringify({ error: "Demasiadas solicitudes. Inténtalo más tarde." }),
         {
           status:  429,
           headers: {
